@@ -2,70 +2,108 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#065f46" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" id="themeColorMeta" content="#eef3ef" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-title" content="ডিজিটাল তাসবিহ" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ডিজিটাল তাসবিহ" />
-  <title>ডিজিটাল তাসবিহ প্রো</title>
+  <title>ডিজিটাল তাসবিহ প্রো - অ্যানিমেটেড ৩ডি তাসবিহ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-color: #f0fdf4;
-      --surface: #ffffff;
-      --surface-soft: #ecfdf5;
+      --bg: #eef3ef;
+      --card: #ffffff;
+      --text: #10231b;
+      --muted: #52645b;
       --primary: #065f46;
-      --primary-light: #10b981;
+      --primary-dark: #064e3b;
       --gold: #b45309;
-      --gold-bg: #fef3c7;
-      --text-main: #064e3b;
-      --text-sub: #374151;
-      --text-muted: #6b7280;
-      --border: #d1fae5;
-      --shadow: 0 4px 16px rgba(6, 95, 70, 0.08);
-      --dua-scale: 1;
+      --gold-light: #fef3c7;
+      --border: #dbe5df;
+      --bead-bg: #e8efea;
+      --glow: rgba(6, 95, 70, 0.10);
+      --shadow: 0 8px 24px rgba(16, 35, 27, 0.08);
     }
 
     body.dark {
-      --bg-color: #091512;
-      --surface: #11241f;
-      --surface-soft: #163029;
+      --bg: #07100c;
+      --card: #101c17;
+      --text: #f1f5f2;
+      --muted: #9db0a5;
       --primary: #10b981;
-      --primary-light: #34d399;
+      --primary-dark: #059669;
       --gold: #fbbf24;
-      --gold-bg: #3b2d10;
-      --text-main: #ecfdf5;
-      --text-sub: #d1d5db;
-      --text-muted: #9ca3af;
-      --border: #1f4238;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --gold-light: #2a2110;
+      --border: #1c3027;
+      --bead-bg: #0b1510;
+      --glow: rgba(16, 185, 129, 0.12);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
       user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    html {
+      font-size: 16px;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
     }
 
     html, body {
-      height: 100dvh;
+      margin: 0;
+      padding: 0;
       width: 100%;
-      overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      transition: background-color 0.25s, color 0.25s;
+      min-height: 100dvh;
     }
 
-    .app-container {
+    body {
+      background: radial-gradient(120% 55% at 50% -8%, var(--glow), transparent 62%), var(--bg);
+      color: var(--text);
+      font-family: 'Hind Siliguri', 'SolaimanLipi', 'Kalpurush', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s, color 0.25s;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    button { font-family: inherit; }
+
+    button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .app-wrapper {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 8px 14px 16px;
       display: flex;
       flex-direction: column;
-      height: 100dvh;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 8px 12px;
-      gap: 6px;
+      gap: 10px;
     }
 
     /* Header */
@@ -73,17 +111,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      flex-shrink: 0;
+      padding: 0 2px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 1rem;
       color: var(--primary);
+      white-space: nowrap;
     }
 
     .header-actions {
@@ -93,348 +131,404 @@
     }
 
     .icon-btn {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      color: var(--text-main);
-      border-radius: 10px;
-      padding: 5px 9px;
-      font-size: 13px;
+      color: var(--text);
+      min-width: 40px;
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 20px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      touch-action: manipulation;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      justify-content: center;
+      transition: transform 0.12s, background 0.2s;
     }
 
-    .icon-btn:active {
-      transform: scale(0.95);
-    }
+    .icon-btn:active { transform: scale(0.92); }
 
-    .install-btn {
+    .icon-btn.active {
       background: var(--primary);
-      color: #ffffff;
+      color: #fff;
       border-color: var(--primary);
     }
 
-    body.dark .install-btn {
-      color: #06241b;
-    }
-
-    /* Stats Banner */
+    /* Stats: plain text row, no boxes */
     .stats-bar {
-      background: #065f46;
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 6px 12px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 0.82rem;
       font-weight: 600;
-      flex-shrink: 0;
+      color: var(--muted);
     }
 
-    body.dark .stats-bar {
-      background: #0d3b2e;
-      border: 1px solid var(--border);
+    .stat-card { background: none; border: 0; padding: 0; }
+    .stat-card:last-child { text-align: right; }
+
+    .stat-card span {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
     }
 
-    /* Tabs Carousel */
-    .tabs-wrapper {
-      position: relative;
+    /* Tabs */
+    .tabs-container {
       display: flex;
       align-items: center;
       gap: 4px;
+    }
+
+    .tab-arrow {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
       flex-shrink: 0;
     }
 
-    .nav-arrow {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--primary);
-      width: 26px;
-      height: 30px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      touch-action: manipulation;
+    @media (hover: none) {
+      .tab-arrow { display: none; }
     }
 
     .tabs-scroll {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
       scroll-behavior: smooth;
       scrollbar-width: none;
-      -ms-overflow-style: none;
-      padding: 2px 0;
+      padding: 2px;
       flex: 1;
-      cursor: grab;
+      -webkit-overflow-scrolling: touch;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
     }
 
-    .tabs-scroll::-webkit-scrollbar {
-      display: none;
-    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
 
     .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-sub);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
       white-space: nowrap;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
       flex-shrink: 0;
-      transition: all 0.2s;
-      touch-action: manipulation;
     }
 
     .tab-btn.active {
-      background: #065f46;
-      color: #ffffff;
-      border-color: #065f46;
-    }
-
-    body.dark .tab-btn.active {
       background: var(--primary);
-      color: #06241b;
-      border-color: var(--primary);
-    }
-
-    /* Dua Card */
-    .dua-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 36dvh;
-      overflow-y: auto;
-      flex-shrink: 0;
-    }
-
-    .dua-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .sub-steps {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
-
-    .sub-steps::-webkit-scrollbar {
-      display: none;
-    }
-
-    .step-pill {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text-sub);
-      white-space: nowrap;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .step-pill.active {
-      background: #d97706;
       color: #ffffff;
-      border-color: #d97706;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.28);
+    }
+
+    /* Dua card */
+    .dua-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      max-height: 32vh;
+      max-height: 32svh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      touch-action: pan-y;
+    }
+
+    .dua-card::-webkit-scrollbar { display: none; }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--gold);
+      border: 1px solid rgba(180, 83, 9, 0.28);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     .arabic-text {
-      font-size: calc(22px * var(--dua-scale));
-      line-height: 1.7;
-      text-align: right;
-      direction: rtl;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-top: 2px;
-    }
-
-    .translit-text {
-      font-size: calc(13.5px * var(--dua-scale));
-      font-weight: 700;
+      font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+      font-size: 2rem;
+      line-height: 1.75;
       color: var(--primary);
-      line-height: 1.45;
+      margin: 2px 0 8px;
+      direction: rtl;
+      font-weight: 700;
     }
 
-    .meaning-text {
-      font-size: calc(12.5px * var(--dua-scale));
-      color: var(--text-sub);
-      line-height: 1.45;
+    .arabic-text.long {
+      font-size: 1.4rem;
+      line-height: 2.1;
     }
 
-    /* Tap Area */
-    .tap-zone {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    .transliteration {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      line-height: 1.5;
+    }
+
+    .meaning {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Tasbih stage: the one big thing on the page */
+    .tasbih-stage {
       position: relative;
-      min-height: 140px;
-      touch-action: manipulation;
+      background: radial-gradient(ellipse at 50% 42%, var(--card) 0%, var(--bead-bg) 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      height: 260px;
+      height: clamp(240px, 36svh, 340px);
+      overflow: hidden;
+      box-shadow: inset 0 3px 14px rgba(0, 0, 0, 0.10), var(--shadow);
+      touch-action: pan-y;
+      cursor: grab;
     }
 
-    .ring-wrapper {
-      position: relative;
-      width: min(175px, 26dvh);
-      height: min(175px, 26dvh);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .tasbih-stage:active { cursor: grabbing; }
 
-    .progress-ring {
+    .stage-hint {
       position: absolute;
-      inset: 0;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 92%;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.05);
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.6s, transform 0.6s;
+    }
+
+    .stage-hint.gone {
+      opacity: 0;
+      transform: translate(-50%, -6px);
+    }
+
+    canvas#tasbihCanvas {
       width: 100%;
       height: 100%;
-      transform: rotate(-90deg);
-      pointer-events: none;
+      display: block;
     }
 
-    .progress-ring-bg {
-      fill: none;
-      stroke: var(--border);
-      stroke-width: 7;
+    /* Progress + tap */
+    .counter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .progress-ring-fill {
-      fill: none;
-      stroke: var(--primary-light);
-      stroke-width: 7;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.15s ease-out;
+    .progress-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
     }
 
-    .tasbih-btn {
-      width: 82%;
-      height: 82%;
-      border-radius: 50%;
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), #34d399);
+      transition: width 0.25s ease, background 0.3s;
+    }
+
+    .progress-fill.full {
+      background: linear-gradient(90deg, #f59e0b, #fde68a);
+    }
+
+    .tap-btn {
+      width: 100%;
+      height: 84px;
+      border-radius: 26px;
       border: none;
-      background: radial-gradient(circle at 35% 30%, #10b981, #065f46);
+      background: linear-gradient(145deg, #059669, #064e3b);
       color: #ffffff;
-      box-shadow: 0 8px 22px rgba(6, 95, 70, 0.35), inset 0 2px 4px rgba(255,255,255,0.25);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(6, 78, 59, 0.35), inset 0 2px 3px rgba(255,255,255,0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: transform 0.06s ease;
+      gap: 2px;
       touch-action: manipulation;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
-    .tasbih-btn:active, .tasbih-btn.pressed {
-      transform: scale(0.93);
+    .tap-btn:active {
+      transform: scale(0.975) translateY(1px);
+      box-shadow: 0 4px 10px rgba(6, 78, 59, 0.3), inset 0 2px 3px rgba(255,255,255,0.2);
     }
 
-    .count-num {
-      font-size: clamp(28px, 5dvh, 40px);
-      font-weight: 800;
-      line-height: 1.1;
+    .tap-sub {
+      font-size: 0.74rem;
+      font-weight: 400;
+      opacity: 0.88;
     }
 
-    .target-label {
-      font-size: 11.5px;
-      opacity: 0.9;
-      margin-top: 2px;
-      font-weight: 600;
-    }
-
-    .hint-text {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 6px;
-      text-align: center;
-    }
-
-    /* Footer Controls */
-    .controls-row {
+    /* Controls */
+    .controls-bar {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      gap: 6px;
     }
 
     .ctrl-btn {
-      flex: 1;
-      background: var(--surface);
+      flex: 1 1 0;
+      min-height: 44px;
+      padding: 0 8px;
+      background: var(--card);
       border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 7px 10px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
+      color: var(--text);
+      border-radius: 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      touch-action: manipulation;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
     }
 
-    .ctrl-btn:active {
-      transform: scale(0.96);
+    .ctrl-btn:active { transform: scale(0.95); }
+
+    .ctrl-btn.on {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
 
-    /* Sadaqah / Dua Note Banner */
-    .dua-dedication {
-      background: var(--surface-soft);
-      border: 1px dashed var(--primary-light);
-      border-radius: 10px;
-      padding: 6px 10px;
+    .ctrl-btn.reset-btn {
+      color: #dc2626;
+      border-color: rgba(220, 38, 38, 0.28);
+    }
+
+    /* Father's dua footer */
+    .dua-footer {
+      background: var(--gold-light);
+      border: 1px solid rgba(180, 83, 9, 0.30);
+      border-radius: 16px;
+      padding: 10px 14px;
       text-align: center;
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: var(--text-main);
-      flex-shrink: 0;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text);
     }
 
-    .dua-dedication strong {
-      color: var(--gold);
+    .dua-footer strong { color: var(--primary); }
+
+    /* Bottom-sheet modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
     }
 
-    /* Toast */
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+      width: 100%;
+      max-width: 520px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      box-shadow: 0 -10px 35px rgba(0,0,0,0.25);
+      animation: sheetUp 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+
+    .modal-box h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .form-group { margin-bottom: 10px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bead-bg);
+      color: var(--text);
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .modal-actions .ctrl-btn { flex: 0 0 auto; padding: 0 18px; }
+
     .toast {
       position: fixed;
-      top: 52px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(-10px);
+      transform: translateX(-50%) translateY(20px);
       background: #064e3b;
-      color: #ffffff;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 25px;
+      font-size: 0.88rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 100;
+      transition: all 0.25s;
+      z-index: 200;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      max-width: 90%;
+      text-align: center;
     }
 
     .toast.show {
@@ -442,713 +536,1642 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 200;
+    /* Bead theme picker */
+    .tasbih-stage {
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
     }
 
-    .modal-backdrop.open {
-      display: flex;
+    .tasbih-stage.goal {
+      border-color: #f59e0b;
+      box-shadow: inset 0 0 44px rgba(251, 191, 36, 0.45), 0 0 30px rgba(251, 191, 36, 0.55), var(--shadow);
     }
 
-    .modal-box {
-      background: var(--surface);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      width: 100%;
-      max-width: 400px;
+    .theme-picker {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-    }
-
-    .modal-box h3 {
-      font-size: 16px;
-      color: var(--primary);
-    }
-
-    .modal-box input {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-color);
-      color: var(--text-main);
-      font-size: 13.5px;
-      user-select: text;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
       gap: 8px;
-      margin-top: 4px;
+      z-index: 3;
+    }
+
+    .theme-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .theme-dot.active {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--gold), 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .t-marble {
+      background:
+        linear-gradient(125deg, transparent 42%, rgba(245, 185, 66, 0.85) 46%, transparent 51%),
+        radial-gradient(circle at 35% 30%, #52525b, #09090b 70%);
+    }
+
+    .t-wood {
+      background:
+        repeating-linear-gradient(100deg, rgba(62, 32, 10, 0.35) 0 2px, transparent 2px 6px),
+        radial-gradient(circle at 35% 30%, #e0b073, #b97a3a 45%, #5a3010);
+    }
+
+    .t-pearl {
+      background:
+        linear-gradient(135deg, rgba(255, 190, 215, 0.35), transparent 50%, rgba(170, 215, 255, 0.4)),
+        radial-gradient(circle at 35% 30%, #ffffff, #efe9df 50%, #b4ab9d);
+    }
+
+    /* Share */
+    .share-btn {
+      display: block;
+      margin: 10px auto 0;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(180, 83, 9, 0.45);
+      background: var(--card);
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .share-btn:active { transform: scale(0.96); }
+
+    .dua-footer { text-align: center; }
+
+    /* Install help + update bar */
+    .modal-note {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .install-steps {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .update-bar {
+      position: fixed;
+      top: calc(10px + env(safe-area-inset-top));
+      left: 12px;
+      right: 12px;
+      max-width: 496px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 8px 14px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--gold);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 150;
+      transform: translateY(-140%);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .update-bar.show { transform: none; }
+    .update-bar span { flex: 1; }
+    .update-bar .ctrl-btn { flex: 0 0 auto; min-height: 38px; padding: 0 14px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="toast" id="toast">সংরক্ষিত হয়েছে</div>
 
-  <div class="app-container">
+  <div class="app-wrapper" id="appWrapper">
     <!-- Top Header -->
-    <header class="header">
+    <div class="header">
       <div class="brand">📿 ডিজিটাল তাসবিহ প্রো</div>
       <div class="header-actions">
-        <button class="icon-btn install-btn" id="installBtn" title="অ্যাপ ইনস্টল">📲 ইনস্টল</button>
-        <button class="icon-btn" id="soundBtn" title="সাউন্ড চালু/বন্ধ">🔊</button>
-        <button class="icon-btn" id="vibBtn" title="ভাইব্রেশন চালু/বন্ধ">📳</button>
+        <button class="icon-btn" id="installBtn" title="অ্যাপ ইনস্টল করুন">📲 ইনস্টল</button>
+        <button class="icon-btn active" id="soundBtn" title="সাউন্ড চালু/বন্ধ">🔊</button>
+        <button class="icon-btn active" id="vibBtn" title="ভাইব্রেশন চালু/বন্ধ">📳</button>
         <button class="icon-btn" id="themeBtn" title="ডার্ক/লাইট মোড">🌙</button>
       </div>
-    </header>
-
-    <!-- Stats Bar -->
-    <div class="stats-bar">
-      <span>আজকের মোট জিকির: <span id="totalToday">০</span></span>
-      <span id="presetProgress">তাসবিহ ফাতেমী: ০/১০০</span>
     </div>
 
-    <!-- Category Tabs -->
-    <div class="tabs-wrapper">
-      <button class="nav-arrow" id="prevTabBtn" aria-label="পূর্ববর্তী">‹</button>
-      <div class="tabs-scroll" id="tabsContainer"></div>
-      <button class="nav-arrow" id="nextTabBtn" aria-label="পরবর্তী">›</button>
+    <!-- Daily Stats -->
+    <div class="stats-bar">
+      <div class="stat-card">আজকের মোট জিকির: <span id="dailyTotalEl">০</span></div>
+      <div class="stat-card" id="presetProgressCard">তাসবিহ ফাতেমী: <span id="fatemiTotalEl">০/১০০</span></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-container">
+      <button class="tab-arrow" id="tabLeftBtn" aria-label="বামে সরান">‹</button>
+      <div class="tabs-scroll" id="tabsScroll"></div>
+      <button class="tab-arrow" id="tabRightBtn" aria-label="ডানে সরান">›</button>
     </div>
 
     <!-- Dua Display Card -->
-    <section class="dua-card" id="duaCard">
-      <div class="dua-meta">
-        <span id="stepTitle">ধাপ ১/৪: সুবহানাল্লাহ</span>
-        <span id="stepTarget">লক্ষ্য: ৩৩ বার</span>
-      </div>
-      <div class="sub-steps" id="subStepsContainer"></div>
+    <div class="dua-card" id="duaCard">
+      <div class="step-badge" id="stepBadge">ধাপ ১/৪: সুবহানাল্লাহ • লক্ষ্য: ৩৩ বার</div>
       <div class="arabic-text" id="arabicText">سُبْحَانَ اللَّهِ</div>
-      <div class="translit-text" id="translitText">উচ্চারণ: সুবহানাল্লাহ</div>
-      <div class="meaning-text" id="meaningText">অর্থ: আল্লাহ অতি পবিত্র।</div>
-    </section>
-
-    <!-- Interactive Tap Area -->
-    <main class="tap-zone" id="tapZone">
-      <div class="ring-wrapper">
-        <svg class="progress-ring" viewBox="0 0 120 120">
-          <circle class="progress-ring-bg" cx="60" cy="60" r="52"></circle>
-          <circle class="progress-ring-fill" id="progressRing" cx="60" cy="60" r="52" stroke-dasharray="326.72" stroke-dashoffset="326.72"></circle>
-        </svg>
-        <button class="tasbih-btn" id="tasbihBtn" aria-label="তাসবিহ গণনা করুন">
-          <span class="count-num" id="countDisplay">০</span>
-          <span class="target-label" id="targetDisplay">লক্ষ্য: ৩৩</span>
-        </button>
-      </div>
-      <div class="hint-text">ট্যাপ করুন অথবা পিসিতে Space চাপুন • সোয়াইপ করে দোয়া বদলান</div>
-    </main>
-
-    <!-- Bottom Controls -->
-    <div class="controls-row">
-      <button class="ctrl-btn" id="minusBtn">➖ ১ কমান</button>
-      <button class="ctrl-btn" id="fontBtn">অ+ ফন্ট</button>
-      <button class="ctrl-btn" id="resetBtn">🔄 রিসেট</button>
+      <div class="transliteration" id="translitText">উচ্চারণ: সুবহানাল্লাহ</div>
+      <div class="meaning" id="meaningText">অর্থ: আল্লাহ অতি পবিত্র।</div>
     </div>
 
-    <!-- Father's Dua Dedication -->
-    <footer class="dua-dedication">
+    <!-- Realistic 3D Marble & Gold Tasbih Canvas -->
+    <div class="tasbih-stage" id="tasbihStage">
+      <div class="stage-hint" id="stageHint">👈 আঙুল বা মাউস দিয়ে তাসবিহর দানা টানুন (Swipe) 👉</div>
+      <canvas id="tasbihCanvas"></canvas>
+      <div class="theme-picker" id="themePicker" role="group" aria-label="দানার ধরন">
+        <button class="theme-dot t-marble" data-theme="marble" aria-label="ব্ল্যাক-গোল্ড মার্বেল" title="ব্ল্যাক-গোল্ড মার্বেল"></button>
+        <button class="theme-dot t-wood" data-theme="wood" aria-label="কাঠের তাসবিহ" title="কাঠের তাসবিহ"></button>
+        <button class="theme-dot t-pearl" data-theme="pearl" aria-label="সাদা মুক্তা" title="সাদা মুক্তা"></button>
+      </div>
+    </div>
+
+    <!-- Counter & Main Tap Button -->
+    <div class="counter-section">
+      <div class="count-readout sr-only" aria-live="polite">
+        <div class="count-num" id="currentCountEl">০</div>
+        <div class="target-num" id="targetCountEl">লক্ষ্য: ৩৩</div>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <button class="tap-btn" id="tapBtn">
+        <span>তাসবিহ গণনা করুন (ট্যাপ)</span>
+        <span class="tap-sub">দানা টানুন অথবা পিসিতে Space চাপুন</span>
+      </button>
+    </div>
+
+    <!-- Controls Bar: Only +Zoom in, -Zoom Out, and Reset -->
+    <div class="controls-bar">
+      <button class="ctrl-btn" id="zoomOutBtn" title="লেখা ছোট করুন">অ−</button>
+      <button class="ctrl-btn" id="zoomInBtn" title="লেখা বড় করুন">অ+</button>
+      <button class="ctrl-btn on" id="wakeBtn" title="স্ক্রিন জাগিয়ে রাখুন">🔆 স্ক্রিন অন</button>
+      <button class="ctrl-btn reset-btn" id="resetBtn">🔄 রিসেট</button>
+    </div>
+
+    <!-- Dua Request Footer -->
+    <div class="dua-footer">
       🤲 এই অ্যাপটি আপনার উপকারে আসলে, অনুগ্রহ করে আমার মরহুম পিতা <strong>ডাঃ ইসরাইল (Dr. Israil)</strong> সাহেবের জন্য দোয়া করবেন—আল্লাহ পাক যেন তাঁকে জান্নাতবাসী করেন। আমিন।
-    </footer>
+    
+      <button class="share-btn" id="shareBtn">📤 অ্যাপটি শেয়ার করুন</button>
+    </div>
   </div>
 
   <!-- Custom Dhikr Modal -->
   <div class="modal-backdrop" id="customModal">
     <div class="modal-box">
       <h3>নতুন কাস্টম জিকির যুক্ত করুন</h3>
-      <input type="text" id="customName" placeholder="জিকিরের নাম / উচ্চারণ (যেমন: ইয়া হাইয়্যু ইয়া কাইয়্যুম)" />
-      <input type="text" id="customArabic" placeholder="আরবি লেখা (ঐচ্ছিক)" />
-      <input type="text" id="customMeaning" placeholder="অর্থ (ঐচ্ছিক)" />
-      <input type="number" id="customTarget" value="100" min="1" placeholder="লক্ষ্য সংখ্যা (Target)" />
+      <div class="form-group">
+        <label>জিকিরের নাম / বাংলা উচ্চারণ</label>
+        <input type="text" id="customNameInput" placeholder="যেমন: সুবহানাল্লাহি ওয়া বিহামদিহি" />
+      </div>
+      <div class="form-group">
+        <label>আরবি লেখা (ঐচ্ছিক)</label>
+        <input type="text" id="customArabicInput" placeholder="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ" />
+      </div>
+      <div class="form-group">
+        <label>অর্থ (ঐচ্ছিক)</label>
+        <input type="text" id="customMeaningInput" placeholder="আল্লাহর পবিত্রতা ও প্রশংসা ঘোষণা করছি" />
+      </div>
+      <div class="form-group">
+        <label>লক্ষ্য (কতবার পড়বেন)</label>
+        <input type="number" id="customTargetInput" value="100" min="1" max="10000" />
+      </div>
       <div class="modal-actions">
-        <button class="icon-btn" id="closeCustomBtn">বাতিল</button>
-        <button class="icon-btn install-btn" id="saveCustomBtn">সংরক্ষণ করুন</button>
+        <button class="ctrl-btn" id="closeModalBtn">বাতিল</button>
+        <button class="ctrl-btn" style="background:var(--primary);color:#fff;" id="saveCustomBtn">সংরক্ষণ করুন</button>
       </div>
     </div>
   </div>
 
-  <!-- Install Guide Modal -->
   <div class="modal-backdrop" id="installModal">
     <div class="modal-box">
       <h3>📲 হোম স্ক্রিনে অ্যাপ হিসেবে যুক্ত করুন</h3>
-      <p style="font-size: 13px; line-height: 1.5; color: var(--text-sub);">
-        ব্রাউজার থেকে সরাসরি অ্যাপের মতো ব্যবহার করতে নিচের ধাপটি অনুসরণ করুন:
-      </p>
-      <ul style="font-size: 12.5px; line-height: 1.6; padding-left: 18px; color: var(--text-main);">
+      <p class="modal-note">ব্রাউজার থেকে সরাসরি অ্যাপের মতো ব্যবহার করতে নিচের ধাপটি অনুসরণ করুন:</p>
+      <ul class="install-steps">
         <li><strong>Android (Chrome):</strong> ওপরের ডানপাশের মেনু (⋮) ট্যাপ করে <strong>"Add to Home screen"</strong> বা <strong>"Install app"</strong> সিলেক্ট করুন।</li>
         <li><strong>iPhone (Safari):</strong> নিচের <strong>Share (⬆)</strong> বাটনে ট্যাপ করে <strong>"Add to Home Screen"</strong> সিলেক্ট করুন।</li>
       </ul>
       <div class="modal-actions">
-        <button class="icon-btn install-btn" id="closeInstallBtn">বুঝেছি</button>
+        <button class="ctrl-btn on" id="closeInstallBtn">বুঝেছি</button>
       </div>
     </div>
   </div>
 
+  <div class="update-bar" id="updateBar" role="status" aria-live="polite">
+    <span>🔄 নতুন আপডেট এসেছে</span>
+    <button class="ctrl-btn on" id="updateNowBtn">রিফ্রেশ করুন</button>
+    <button class="ctrl-btn" id="updateLaterBtn">পরে</button>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
   <script>
-    // Dynamic PWA Manifest & Service Worker Setup
-    (function setupPWA() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#065f46"/><circle cx="96" cy="96" r="56" fill="none" stroke="#fbbf24" stroke-width="10" stroke-dasharray="18 10"/><circle cx="96" cy="36" r="10" fill="#fbbf24"/></svg>`;
-      const iconUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+    // Bengali Digits Converter
+    const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBn(num) {
+      return String(num).replace(/\d/g, d => bnDigits[d]);
+    }
 
-      const manifest = {
-        name: "ডিজিটাল তাসবিহ প্রো",
-        short_name: "তাসবিহ প্রো",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#f0fdf4",
-        theme_color: "#065f46",
-        icons: [
-          { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
-          { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
-        ]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      const manifestLink = document.createElement('link');
-      manifestLink.rel = 'manifest';
-      manifestLink.href = URL.createObjectURL(manifestBlob);
-      document.head.appendChild(manifestLink);
-
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        const swCode = `
-          const CACHE_NAME = 'tasbih-pro-v3';
-          self.addEventListener('install', e => {
-            e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./'])));
-            self.skipWaiting();
-          });
-          self.addEventListener('fetch', e => {
-            e.respondWith(
-              caches.match(e.request).then(res => res || fetch(e.request).then(netRes => {
-                const copy = netRes.clone();
-                caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
-                return netRes;
-              }).catch(() => caches.match('./')))
-            );
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-      }
-    })();
-
-    // Data Presets
-    const defaultPresets = [
+    // Presets Data
+    const presets = [
       {
         id: 'fatemi',
-        title: 'তাসবিহ ফাতেমী (১০০)',
+        tabName: 'তাসবিহ ফাতেমী (১০০)',
         steps: [
           {
-            name: 'সুবহানাল্লাহ',
+            title: 'ধাপ ১/৪: সুবহানাল্লাহ',
             arabic: 'سُبْحَانَ اللَّهِ',
-            translit: 'সুবহানাল্লাহ',
-            meaning: 'আল্লাহ অতি পবিত্র।',
+            translit: 'উচ্চারণ: সুবহানাল্লাহ',
+            meaning: 'অর্থ: আল্লাহ অতি পবিত্র।',
             target: 33
           },
           {
-            name: 'আলহামদুলিল্লাহ',
+            title: 'ধাপ ২/৪: আলহামদুলিল্লাহ',
             arabic: 'الْحَمْدُ لِلَّهِ',
-            translit: 'আলহামদুলিল্লাহ',
-            meaning: 'সমস্ত প্রশংসা আল্লাহর জন্য।',
+            translit: 'উচ্চারণ: আলহামদুলিল্লাহ',
+            meaning: 'অর্থ: সমস্ত প্রশংসা আল্লাহর জন্য।',
             target: 33
           },
           {
-            name: 'আল্লাহু আকবার',
+            title: 'ধাপ ৩/৪: আল্লাহু আকবার',
             arabic: 'اللَّهُ أَكْبَرُ',
-            translit: 'আল্লাহু আকবার',
-            meaning: 'আল্লাহ সর্বশ্রেষ্ঠ।',
+            translit: 'উচ্চারণ: আল্লাহু আকবার',
+            meaning: 'অর্থ: আল্লাহ সর্বশ্রেষ্ঠ।',
             target: 33
           },
           {
-            name: 'কালিমা তাওহীদ',
-            arabic: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
-            translit: 'লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ওয়া হুয়া আলা কুল্লি শাইয়িন ক্বাদীর।',
-            meaning: 'আল্লাহ ব্যতীত কোনো উপাস্য নেই, তিনি একক, তাঁর কোনো শরীক নেই। রাজত্ব তাঁরই এবং সমস্ত প্রশংসা তাঁরই; আর তিনি সবকিছুর ওপর সর্বশক্তিমান।',
+            title: 'ধাপ ৪/৪: তাওহীদের কালিমা (১০০ পূর্ণ)',
+            arabic: 'لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
+            translit: 'উচ্চারণ: লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ওয়া হুয়া আলা কুল্লি শাইয়িন কাদীর।',
+            meaning: 'অর্থ: আল্লাহ ব্যতীত কোনো উপাস্য নেই, তিনি একক, তাঁর কোনো শরীক নেই। রাজত্ব তাঁরই এবং সমস্ত প্রশংসা তাঁরই; আর তিনি সবকিছুর ওপর সর্বশক্তিমান।',
             target: 1
-          }
-        ]
-      },
-      {
-        id: 'sayyidul',
-        title: 'সায়্যিদুল ইস্তিগফার',
-        steps: [
-          {
-            name: 'সায়্যিদুল ইস্তিগফার',
-            arabic: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
-            translit: 'আল্লাহুম্মা আনতা রাব্বী লা ইলাহা ইল্লা আনতা, খালাক্বতানী ওয়া আনা আবদুকা, ওয়া আনা আলা আহদিকা ওয়া ওয়া’দিকা মাসতাত্বা’তু, আঊযু বিকা মিন শাররি মা সানা’তু, আবূউ লাকা বিনি’মাতিকা আলাইয়্যা, ওয়া আবূউ লাকা বিযাম্বী ফাগফিরলী, ফাইন্নাহু লা ইয়াগফিরুয যুনূবা ইল্লা আনতা।',
-            meaning: 'হে আল্লাহ! তুমিই আমার প্রতিপালক। তুমি ছাড়া কোনো ইলাহ নেই। তুমিই আমাকে সৃষ্টি করেছ এবং আমি তোমারই বান্দা। আমি আমার সাধ্য অনুযায়ী তোমার প্রতিশ্রুতি ও অঙ্গীকারের ওপর রয়েছি। আমি আমার কৃতকর্মের অনিষ্ট থেকে তোমার আশ্রয় চাই। আমার প্রতি তোমার নেয়ামতের কথা স্বীকার করছি এবং আমার গুনাহের কথাও স্বীকার করছি। অতএব, আমাকে ক্ষমা করে দাও। কারণ তুমি ছাড়া গুনাহ ক্ষমা করার আর কেউ নেই।',
-            target: 1
-          }
-        ]
-      },
-      {
-        id: 'tin_qul',
-        title: 'তিন কুল (৩ বার)',
-        steps: [
-          {
-            name: 'সূরা আল-ইখলাস',
-            arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
-            translit: 'কুল হুওয়াল্লাহু আহাদ। আল্লাহুস সামাদ। লাম ইয়ালিদ ওয়া লাম ইউলাদ। ওয়া লাম ইয়াকুল্লাহু কুফুওয়ান আহাদ।',
-            meaning: 'বলুন, তিনি আল্লাহ, এক-অদ্বিতীয়। আল্লাহ অমুখাপেক্ষী। তিনি কাউকে জন্ম দেননি এবং কেউ তাঁকে জন্ম দেয়নি। আর তাঁর সমতুল্য কেউ নেই।',
-            target: 3
-          },
-          {
-            name: 'সূরা আল-ফালাক',
-            arabic: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
-            translit: 'কুল আঊযু বিরাব্বিল ফালাক। মিন শাররি মা খালাক। ওয়া মিন শাররি গাসিকিন ইযা ওয়াকাব। ওয়া মিন শাররিন নাফফাসাতি ফিল উকাদ। ওয়া মিন শাররি হাসিদিন ইযা হাসাদ।',
-            meaning: 'বলুন, আমি আশ্রয় প্রার্থনা করছি ঊষার পালনকর্তার, তিনি যা সৃষ্টি করেছেন তার অনিষ্ট থেকে, অন্ধকার রাতের অনিষ্ট থেকে যখন তা গভীর হয়, গ্রন্থিতে ফুঁৎকার দিয়ে জাদুকারিনীদের অনিষ্ট থেকে এবং হিংসুকের অনিষ্ট থেকে যখন সে হিংসা করে।',
-            target: 3
-          },
-          {
-            name: 'সূরা আন-নাস',
-            arabic: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',
-            translit: 'কুল আঊযু বিরাব্বিন নাস। মালিকিন নাস। ইলাহিন নাস। মিন শাররিল ওয়াসওয়াসিল খান্নাস। আল্লাযী ইউওয়াসউইসু ফী সুদূরিন নাস। মিনাল জিন্নাতি ওয়ান নাস।',
-            meaning: 'বলুন, আমি আশ্রয় প্রার্থনা করছি মানুষের পালনকর্তার, মানুষের অধিপতির, মানুষের মা’বুদের কাছে, আত্মগোপনকারী কুমন্ত্রণাদাতার অনিষ্ট থেকে, যে মানুষের অন্তরে কুমন্ত্রণা দেয়, জিনদের মধ্য থেকে অথবা মানুষের মধ্য থেকে।',
-            target: 3
           }
         ]
       },
       {
         id: 'ayatul_kursi',
-        title: 'আয়াতুল কুরসি',
+        tabName: 'আয়াতুল কুরসি',
         steps: [
           {
-            name: 'আয়াতুল কুরসি',
+            title: 'আয়াতুল কুরসি (প্রতি ফরজ নামাজের পর ১ বার)',
             arabic: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
-            translit: 'আল্লাহু লা ইলাহা ইল্লা হুওয়াল হাইয়্যুল ক্বাইয়্যূম। লা তা’খুযুহু সিনাতুওঁ ওয়া লা নাওম। লাহু মা ফিস সামাওয়াতি ওয়া মা ফিল আরদ্ব। মান যাল্লাযী ইয়াশফা’উ ইনদাহু ইল্লা বিইযনিহ। ইয়া’লামু মা বাইনা আইদীহিম ওয়া মা খালফাহুম, ওয়া লা ইউহীতূনা বিশাইয়িম মিন ইলমিহী ইল্লা বিমা শাআ। ওয়াসিআ কুরসিয়্যুহুস সামাওয়াতি ওয়াল আরদ্ব, ওয়া লা ইয়াঊদুহু হিফযুহুমা ওয়া হুওয়াল আলিয়্যুল আযীম।',
-            meaning: 'আল্লাহ, তিনি ব্যতীত কোনো উপাস্য নেই। তিনি চিরঞ্জীব, সর্বসত্তার ধারক। তাঁকে তন্দ্রাও স্পর্শ করতে পারে না, নিদ্রাও নয়। আসমান ও জমিনে যা কিছু আছে সব তাঁরই। কে আছে এমন, যে তাঁর অনুমতি ছাড়া তাঁর কাছে সুপারিশ করবে? তাদের সামনে ও পেছনে যা কিছু আছে তা তিনি জানেন। আর যা তিনি ইচ্ছা করেন তা ছাড়া তাঁর জ্ঞানের কিছুই তারা আয়ত্ত করতে পারে না। তাঁর কুরসি আসমান ও জমিনকে পরিব্যাপ্ত করে আছে। আর সেগুলোর রক্ষণাবেক্ষণ তাঁকে ক্লান্ত করে না। তিনি সুউচ্চ, মহামহিমান্বিত।',
+            translit: 'উচ্চারণ: আল্লাহু লা ইলাহা ইল্লা হুওয়াল হাইয়্যুল কাইয়্যুম, লা তা’খুযুহু সিনাতুওঁ ওয়া লা নাওম, লাহু মা ফিস সামাওয়াতি ওয়া মা ফিল আরদ্, মান যাল্লাযী ইয়াশফা’উ ইনদাহু ইল্লা বি-ইযনিহ, ইয়া’লামু মা বাইনা আইদীহিম ওয়া মা খালফাহুম, ওয়া লা ইউহীতূনা বিশাইয়িম মিন ইলমিহী ইল্লা বিমা শাআ, ওয়াসিআ কুরসিয়্যুহুস সামাওয়াতি ওয়াল আরদ্, ওয়া লা ইয়াউদুহু হিফযুহুমা ওয়া হুওয়াল আলিয়্যুল আযীম।',
+            meaning: 'অর্থ: আল্লাহ, তিনি ব্যতীত কোনো উপাস্য নেই। তিনি চিরঞ্জীব, সবকিছুর ধারক। তাঁকে তন্দ্রাও স্পর্শ করতে পারে না এবং নিদ্রাও নয়। আসমান ও জমিনে যা কিছু রয়েছে, সবই তাঁর...',
             target: 1
           }
         ]
       },
       {
-        id: 'astaghfirullah',
-        title: 'আস্তাগফিরুল্লাহ (১০০)',
+        id: 'sayyidul_istighfar',
+        tabName: 'সায়্যিদুল ইস্তিগফার',
         steps: [
           {
-            name: 'আস্তাগফিরুল্লাহ',
-            arabic: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',
-            translit: 'আস্তাগফিরুল্লাহা ওয়া আতূবু ইলাইহি',
-            meaning: 'আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি এবং তাঁরই দিকে ফিরে আসছি।',
+            title: 'সায়্যিদুল ইস্তিগফার (সকাল ও সন্ধ্যায় ১ বার)',
+            arabic: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+            translit: 'উচ্চারণ: আল্লাহুম্মা আনতা রাব্বী লা ইলাহা ইল্লা আনতা, খালাকতানী ওয়া আনা আবদুকা, ওয়া আনা আলা আহদিকা ওয়া ওয়া’দিকা মাসতাতা’তু, আউযু বিকা মিন শাররি মা সানা’তু, আবূউ লাকা বিনি’মাতিকা আলাইয়্যা, ওয়া আবূউ বিযাম্বী ফাগফিরলী ফাইন্নাহু লা ইয়াগফিরুয যুনূবা ইল্লা আনতা।',
+            meaning: 'অর্থ: হে আল্লাহ! তুমিই আমার প্রতিপালক, তুমি ছাড়া কোনো ইলাহ নেই। তুমি আমাকে সৃষ্টি করেছ এবং আমি তোমারই বান্দা। আমি সাধ্যমতো তোমার অঙ্গীকার ও প্রতিশ্রুতির ওপর অটল আছি...',
+            target: 1
+          }
+        ]
+      },
+      {
+        id: 'three_qul',
+        tabName: 'তিন কুল (৩ বার)',
+        steps: [
+          {
+            title: '১/৩: সূরা আল-ইখলাস',
+            arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',
+            translit: 'উচ্চারণ: কুল হুওয়াল্লাহু আহাদ। আল্লাহুস সামাদ। লাম ইয়ালিদ ওয়া লাম ইউলাদ। ওয়া লাম ইয়াকুল্লাহু কুফুওয়ান আহাদ।',
+            meaning: 'অর্থ: বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়। আল্লাহ অমুখাপেক্ষী। তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেওয়া হয়নি। আর তাঁর সমতুল্য কেউ নেই।',
+            target: 3
+          },
+          {
+            title: '২/৩: সূরা আল-ফালাক',
+            arabic: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+            translit: 'উচ্চারণ: কুল আউযু বিরাব্বিল ফালাক। মিন শাররি মা খালাক। ওয়া মিন শাররি গাসিকিন ইযা ওয়াকাব। ওয়া মিন শাররিন নাফফাসাতি ফিল উকাদ। ওয়া মিন শাররি হাসিদিন ইযা হাসাদ।',
+            meaning: 'অর্থ: বলুন, আমি আশ্রয় প্রার্থনা করছি ঊষার পালনকর্তার, তিনি যা সৃষ্টি করেছেন তার অনিষ্ট থেকে, অন্ধকার রাতের অনিষ্ট থেকে যখন তা গভীর হয়...',
+            target: 3
+          },
+          {
+            title: '৩/৩: সূরা আন-নাস',
+            arabic: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',
+            translit: 'উচ্চারণ: কুল আউযু বিরাব্বিন নাস। মালিকিন নাস। ইলাহিন নাস। মিন শাররিল ওয়াসওয়াসিল খান্নাস। আল্লাযী ইউওয়াসউইসু ফী সুদূরিন নাস। মিনাল জিন্নাতি ওয়ান নাস।',
+            meaning: 'অর্থ: বলুন, আমি আশ্রয় প্রার্থনা করছি মানুষের পালনকর্তার, মানুষের অধিপতির, মানুষের মা’বুদের, আত্মগোপনকারী কুমন্ত্রণাদাতার অনিষ্ট থেকে...',
+            target: 3
+          }
+        ]
+      },
+      {
+        id: 'istighfar',
+        tabName: 'আস্তাগফিরুল্লাহ',
+        steps: [
+          {
+            title: 'ইস্তিগফার • লক্ষ্য: ১০০ বার',
+            arabic: 'أَسْتَغْفِرُ اللَّهَ',
+            translit: 'উচ্চারণ: আস্তাগফিরুল্লাহ',
+            meaning: 'অর্থ: আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি।',
             target: 100
           }
         ]
       },
       {
         id: 'durood',
-        title: 'দরুদ শরীফ (১০০)',
+        tabName: 'দরুদ শরীফ',
         steps: [
           {
-            name: 'দরুদ শরীফ',
-            arabic: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ',
-            translit: 'আল্লাহুম্মা সাল্লি আলা মুহাম্মাদিওঁ ওয়া আলা আলি মুহাম্মাদ',
-            meaning: 'হে আল্লাহ! মুহাম্মদ (সা.) এবং তাঁর পরিবারবর্গের ওপর রহমত বর্ষণ করুন।',
+            title: 'দরুদ শরীফ • লক্ষ্য: ১০০ বার',
+            arabic: 'صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ',
+            translit: 'উচ্চারণ: সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম',
+            meaning: 'অর্থ: তাঁর (নবী করীম সা.)-এর ওপর আল্লাহর রহমত ও শান্তি বর্ষিত হোক।',
             target: 100
           }
         ]
       }
     ];
 
-    // State Management
-    const todayKey = new Date().toISOString().slice(0, 10);
-    let state = JSON.parse(localStorage.getItem('tasbihProState_v3')) || {
-      activePresetIndex: 0,
-      activeStepIndex: 0,
-      counts: {},
+    // App State
+    let state = {
+      activeTabIndex: 0,
+      stepIndex: 0,
+      count: 0,
+      dailyTotal: 0,
+      dailyDate: new Date().toDateString(),
+      soundOn: true,
+      vibOn: true,
+      dark: !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches),
+      zoom: 1.0,
       customPresets: [],
-      dailyStats: { date: todayKey, total: 0 },
-      sound: true,
-      vibration: true,
-      dark: false,
-      fontScale: 1
+      hintSeen: false,
+      keepAwake: true,
+      progress: {},
+      beadTheme: 'marble'
     };
 
-    if (state.dailyStats.date !== todayKey) {
-      state.dailyStats = { date: todayKey, total: 0 };
-    }
+    // Load Saved State
+    try {
+      const saved = JSON.parse(localStorage.getItem('tasbih_pro_v3'));
+      if (saved) {
+        state = { ...state, ...saved };
+        if (state.dailyDate !== new Date().toDateString()) {
+          state.dailyTotal = 0;
+          state.dailyDate = new Date().toDateString();
+        }
+      }
+    } catch (e) {}
 
     function saveState() {
-      localStorage.setItem('tasbihProState_v3', JSON.stringify(state));
+      try {
+        localStorage.setItem('tasbih_pro_v3', JSON.stringify(state));
+      } catch (e) {}
     }
 
     function getAllPresets() {
-      return [...defaultPresets, ...state.customPresets];
+      return [...presets, ...state.customPresets];
     }
 
-    function toBanglaDigits(num) {
-      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-      return String(num).replace(/\d/g, d => bn[d]);
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    // Realistic Wooden/Stone Bead Click Sound via Web Audio API
+    // Realistic Marble & Gold Bead Clack Sound via Web Audio API
     let audioCtx = null;
-    function playClickSound(isComplete = false) {
-      if (!state.sound) return;
+    function playBeadSound(isGoal = false) {
+      if (!state.soundOn) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
 
         const now = audioCtx.currentTime;
-        if (isComplete) {
+
+        if (!isGoal) {
+          const j = 0.94 + Math.random() * 0.12; // tiny pitch variation so it never sounds robotic
+          // Crisp heavy stone/marble bead click
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520 * j, now);
+          osc.frequency.exponentialRampToValueAtTime(115 * j, now + 0.045);
+
+          gain.gain.setValueAtTime(0.45, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+
+          // Secondary subtle stone resonance
+          const osc2 = audioCtx.createOscillator();
+          const gain2 = audioCtx.createGain();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(1350 * j, now);
+          osc2.frequency.exponentialRampToValueAtTime(380 * j, now + 0.025);
+          gain2.gain.setValueAtTime(0.18, now);
+          gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+          osc2.connect(gain2);
+          gain2.connect(audioCtx.destination);
+          osc2.start(now);
+          osc2.stop(now + 0.03);
+        } else {
+          // Gentle melodic chime for goal completion
           [523.25, 659.25, 783.99].forEach((freq, idx) => {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, now + idx * 0.08);
-            gain.gain.setValueAtTime(0.14, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.22, now + idx * 0.08);
             gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             osc.start(now + idx * 0.08);
             osc.stop(now + idx * 0.08 + 0.36);
           });
-        } else {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(280, now);
-          osc.frequency.exponentialRampToValueAtTime(75, now + 0.035);
-          gain.gain.setValueAtTime(0.22, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.045);
         }
       } catch (e) {}
     }
 
-    function triggerVibrate(pattern) {
-      if (state.vibration && navigator.vibrate) {
-        navigator.vibrate(pattern);
-      }
+    function triggerVibration(isGoal = false) {
+      if (!state.vibOn || !navigator.vibrate) return;
+      navigator.vibrate(isGoal ? [30, 40, 30, 40, 70] : (state.count % 11 === 0 ? [10, 30, 16] : 12));
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.remove('show'), 1600);
+    // ==========================================
+    // REALISTIC 3D MARBLE & GOLD TASBIH ENGINE
+    // ==========================================
+    const canvas = document.getElementById('tasbihCanvas');
+    const ctx = canvas.getContext('2d');
+    const stage = document.getElementById('tasbihStage');
+
+    const N_BEADS = 33;       // Beads in the loop (slot 0 = Imam bead with tassel)
+    let beadOffset = 0;       // Continuous bead position (spring-animated)
+    let targetBeadOffset = 0; // Spring target (+1 per count)
+    let beadVel = 0;          // Spring velocity
+    let BEAD_SPACING = 20;    // Arc distance between beads in px (set when ring is built)
+
+    // Animation effects
+    let pulseFx = 0;          // Pop of the front bead on each count
+    let burstFx = 1;          // Golden ripple when a target is completed (0 -> 1)
+    let tasselAng = 0, tasselVel = 0, prevImamX = null;
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let stageW = 0, stageH = 0, ring = null, lastSig = '';
+    let lastDuaKey = null, lastTabsSig = '';
+    const sparks = [];
+    let goalGlow = 0, flashTimer = null;
+
+    function flashStage() {
+      stage.classList.add('goal');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(() => stage.classList.remove('goal'), 1800);
     }
+    const ripples = [];
 
-    // DOM Elements
-    const tabsContainer = document.getElementById('tabsContainer');
-    const subStepsContainer = document.getElementById('subStepsContainer');
-    const stepTitle = document.getElementById('stepTitle');
-    const stepTarget = document.getElementById('stepTarget');
-    const arabicText = document.getElementById('arabicText');
-    const translitText = document.getElementById('translitText');
-    const meaningText = document.getElementById('meaningText');
-    const countDisplay = document.getElementById('countDisplay');
-    const targetDisplay = document.getElementById('targetDisplay');
-    const progressRing = document.getElementById('progressRing');
-    const totalToday = document.getElementById('totalToday');
-    const presetProgress = document.getElementById('presetProgress');
-
-    function getStepKey(presetId, stepIdx) {
-      return `${presetId}_${stepIdx}`;
-    }
-
-    function renderUI() {
-      document.body.classList.toggle('dark', state.dark);
-      document.documentElement.style.setProperty('--dua-scale', state.fontScale);
-      document.getElementById('themeBtn').textContent = state.dark ? '☀️' : '🌙';
-      document.getElementById('soundBtn').textContent = state.sound ? '🔊' : '🔇';
-      document.getElementById('vibBtn').textContent = state.vibration ? '📳' : '📴';
-
-      const presets = getAllPresets();
-      if (state.activePresetIndex >= presets.length) state.activePresetIndex = 0;
-      const activePreset = presets[state.activePresetIndex];
-      if (state.activeStepIndex >= activePreset.steps.length) state.activeStepIndex = 0;
-      const activeStep = activePreset.steps[state.activeStepIndex];
-
-      // Render Tabs
-      tabsContainer.innerHTML = '';
-      presets.forEach((p, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'tab-btn' + (idx === state.activePresetIndex ? ' active' : '');
-        btn.textContent = p.title;
-        btn.onclick = () => {
-          state.activePresetIndex = idx;
-          state.activeStepIndex = 0;
-          saveState();
-          renderUI();
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        };
-        tabsContainer.appendChild(btn);
-      });
-
-      const addCustomBtn = document.createElement('button');
-      addCustomBtn.className = 'tab-btn';
-      addCustomBtn.textContent = '+ কাস্টম';
-      addCustomBtn.onclick = () => document.getElementById('customModal').classList.add('open');
-      tabsContainer.appendChild(addCustomBtn);
-
-      // Render Sub-steps if multi-step
-      subStepsContainer.innerHTML = '';
-      if (activePreset.steps.length > 1) {
-        subStepsContainer.style.display = 'flex';
-        activePreset.steps.forEach((st, sIdx) => {
-          const sCount = state.counts[getStepKey(activePreset.id, sIdx)] || 0;
-          const pill = document.createElement('button');
-          pill.className = 'step-pill' + (sIdx === state.activeStepIndex ? ' active' : '');
-          pill.textContent = `${st.name} (${toBanglaDigits(sCount)}/${toBanglaDigits(st.target)})`;
-          pill.onclick = () => {
-            state.activeStepIndex = sIdx;
-            saveState();
-            renderUI();
-          };
-          subStepsContainer.appendChild(pill);
+    // Gold sparks flying from the active bead (small per count, big on completion)
+    function emitSparks(n, big) {
+      if (reduceMotion || !ring) return;
+      for (let k = 0; k < n; k++) {
+        const a = big ? Math.random() * Math.PI * 2 : -Math.PI / 2 + (Math.random() - 0.5) * 1.6;
+        const sp = big ? 2 + Math.random() * 3.2 : 1 + Math.random() * 1.8;
+        sparks.push({
+          x: big ? ring.cx : ring.cx + (Math.random() - 0.5) * 16,
+          y: big ? ring.cy : ring.cy + ring.B - 6,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          life: 1,
+          decay: 0.025 + Math.random() * 0.03
         });
-      } else {
-        subStepsContainer.style.display = 'none';
       }
-
-      // Render Dua Details
-      stepTitle.textContent = `ধাপ ${toBanglaDigits(state.activeStepIndex + 1)}/${toBanglaDigits(activePreset.steps.length)}: ${activeStep.name}`;
-      stepTarget.textContent = `লক্ষ্য: ${toBanglaDigits(activeStep.target)} বার`;
-      arabicText.textContent = activeStep.arabic || activeStep.name;
-      arabicText.style.display = activeStep.arabic ? 'block' : 'none';
-      translitText.textContent = `উচ্চারণ: ${activeStep.translit}`;
-      meaningText.textContent = activeStep.meaning ? `অর্থ: ${activeStep.meaning}` : '';
-      meaningText.style.display = activeStep.meaning ? 'block' : 'none';
-
-      // Render Counts & Ring
-      const currentKey = getStepKey(activePreset.id, state.activeStepIndex);
-      const currentCount = state.counts[currentKey] || 0;
-      countDisplay.textContent = toBanglaDigits(currentCount);
-      targetDisplay.textContent = `লক্ষ্য: ${toBanglaDigits(activeStep.target)}`;
-
-      const circumference = 326.72;
-      const ratio = Math.min(currentCount / activeStep.target, 1);
-      progressRing.style.strokeDashoffset = circumference * (1 - ratio);
-
-      // Stats Bar
-      totalToday.textContent = toBanglaDigits(state.dailyStats.total);
-      let presetTotalCount = 0;
-      let presetTotalTarget = 0;
-      activePreset.steps.forEach((st, idx) => {
-        presetTotalCount += (state.counts[getStepKey(activePreset.id, idx)] || 0);
-        presetTotalTarget += st.target;
-      });
-      const shortName = activePreset.title.split('(')[0].trim();
-      presetProgress.textContent = `${shortName}: ${toBanglaDigits(presetTotalCount)}/${toBanglaDigits(presetTotalTarget)}`;
+      if (sparks.length > 90) sparks.splice(0, sparks.length - 90);
     }
 
-    // Core Increment Action
-    function handleTap() {
-      const presets = getAllPresets();
-      const activePreset = presets[state.activePresetIndex];
-      const activeStep = activePreset.steps[state.activeStepIndex];
-      const key = getStepKey(activePreset.id, state.activeStepIndex);
+    // Pre-generate deterministic gold vein patterns for realistic black-gold marble look
+    const veinPatterns = Array.from({ length: 12 }, (_, idx) => {
+      const lines = [];
+      let seed = (idx + 1) * 97;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+      for (let i = 0; i < 4; i++) {
+        lines.push({
+          x1: (rand() - 0.5) * 1.4,
+          y1: (rand() - 0.5) * 1.4,
+          cx: (rand() - 0.5) * 1.6,
+          cy: (rand() - 0.5) * 1.6,
+          x2: (rand() - 0.5) * 1.4,
+          y2: (rand() - 0.5) * 1.4,
+          width: 0.7 + rand() * 0.9,
+          alpha: 0.35 + rand() * 0.45
+        });
+      }
+      return lines;
+    });
 
-      const newCount = (state.counts[key] || 0) + 1;
-      state.counts[key] = newCount;
-      state.dailyStats.total += 1;
+    function resizeCanvas() {
+      // clientWidth/Height ignore the zoom transform, so drawing stays aligned
+      stageW = stage.clientWidth;
+      stageH = stage.clientHeight;
+      if (!stageW || !stageH) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(stageW * dpr);
+      canvas.height = Math.round(stageH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildRing();
+      lastSig = '';
+    }
 
-      if (newCount === activeStep.target) {
-        playClickSound(true);
-        triggerVibrate([60, 50, 80]);
-        showToast(`মাশাআল্লাহ! ${activeStep.name} পূর্ণ হয়েছে`);
+    // Closed loop of beads seen at a tilt: front = bottom (big, bright), back = top (small, dim)
+    function buildRing() {
+      const A = Math.min(stageW * 0.32, 150);
+      const B = stageH * 0.27;
+      const cx = stageW / 2;
+      const cy = stageH * 0.43;
+      const SAMPLES = 360;
+      const pts = [];
+      let L = 0, px0 = null, py0 = null;
+      for (let k = 0; k <= SAMPLES; k++) {
+        const th = Math.PI / 2 + (k / SAMPLES) * Math.PI * 2;
+        const px = Math.cos(th) * A, py = Math.sin(th) * B;
+        if (px0 !== null) L += Math.hypot(px - px0, py - py0);
+        px0 = px; py0 = py;
+        pts.push({ s: L, th });
+      }
+      ring = { A, B, cx, cy, L, pts };
+      BEAD_SPACING = L / N_BEADS;
+    }
 
-        if (state.activeStepIndex < activePreset.steps.length - 1) {
+    // Position on the loop at arc-length s (equal spacing between beads)
+    function ringAt(s) {
+      const { pts, A, B, cx, cy } = ring;
+      let lo = 0, hi = pts.length - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (pts[mid].s <= s) lo = mid; else hi = mid;
+      }
+      const a = pts[lo], b = pts[hi];
+      const t = (s - a.s) / ((b.s - a.s) || 1);
+      const th = a.th + (b.th - a.th) * t;
+      const dx = -Math.sin(th) * A, dy = Math.cos(th) * B;
+      let ang = Math.atan2(dy, dx);
+      if (ang > Math.PI / 2) ang -= Math.PI;
+      if (ang <= -Math.PI / 2) ang += Math.PI;
+      return { x: cx + Math.cos(th) * A, y: cy + Math.sin(th) * B, d: Math.sin(th), ang };
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    if (window.ResizeObserver) new ResizeObserver(() => resizeCanvas()).observe(stage);
+    resizeCanvas();
+
+    function drawOrnateGoldDivider(x, y, radius) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Shadow beneath divider
+      ctx.beginPath();
+      ctx.ellipse(2, radius * 0.85, radius * 0.75, radius * 0.25, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.32)';
+      ctx.fill();
+
+      // Ornate cylindrical gold bead (matching image divider)
+      const w = radius * 1.15;
+      const h = radius * 1.55;
+      const grad = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+      grad.addColorStop(0, '#78350f');
+      grad.addColorStop(0.25, '#fbbf24');
+      grad.addColorStop(0.5, '#fef08a');
+      grad.addColorStop(0.75, '#d97706');
+      grad.addColorStop(1, '#451a03');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(-w / 2, -h / 2, w, h, 6);
+      ctx.fill();
+
+      // Engraved gold rings
+      ctx.strokeStyle = 'rgba(120, 53, 15, 0.75)';
+      ctx.lineWidth = 1.4;
+      [-h * 0.25, 0, h * 0.25].forEach(ry => {
+        ctx.beginPath();
+        ctx.moveTo(-w / 2 + 1, ry);
+        ctx.lineTo(w / 2 - 1, ry);
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    function drawImamTasselBead(x, y, radius) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Shadow
+      ctx.beginPath();
+      ctx.ellipse(2, radius * 0.9, radius * 1.3, radius * 0.28, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fill();
+
+      // Elongated carved golden Imam bead (matching uploaded image)
+      const len = radius * 2.5;
+      const thick = radius * 1.08;
+      const grad = ctx.createLinearGradient(0, -thick, 0, thick);
+      grad.addColorStop(0, '#78350f');
+      grad.addColorStop(0.28, '#fcd34d');
+      grad.addColorStop(0.5, '#fef9c3');
+      grad.addColorStop(0.78, '#b45309');
+      grad.addColorStop(1, '#451a03');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(-len * 0.55, 0);
+      ctx.bezierCurveTo(-len * 0.55, -thick, -len * 0.1, -thick * 0.95, len * 0.45, -thick * 0.55);
+      ctx.lineTo(len * 0.55, -thick * 0.35);
+      ctx.lineTo(len * 0.55, thick * 0.35);
+      ctx.lineTo(len * 0.45, thick * 0.55);
+      ctx.bezierCurveTo(-len * 0.1, thick * 0.95, -len * 0.55, thick, -len * 0.55, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Decorative carving lines
+      ctx.strokeStyle = 'rgba(120, 53, 15, 0.7)';
+      ctx.lineWidth = 1.3;
+      [-len * 0.22, 0, len * 0.22, len * 0.42].forEach(rx => {
+        ctx.beginPath();
+        ctx.moveTo(rx, -thick * 0.65);
+        ctx.lineTo(rx, thick * 0.65);
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    function drawBlackGoldMarbleBead(x, y, radius, patternIdx, isCenter) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Soft drop shadow on the surface
+      ctx.beginPath();
+      ctx.ellipse(3, radius * 0.88, radius * 0.92, radius * 0.32, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+      ctx.fill();
+
+      // Clip inside sphere for veins & shading
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Deep glossy obsidian/onyx stone base
+      const baseGrad = ctx.createRadialGradient(
+        -radius * 0.32, -radius * 0.35, radius * 0.08,
+        0, 0, radius
+      );
+      baseGrad.addColorStop(0, '#3f3f46');
+      baseGrad.addColorStop(0.35, '#18181b');
+      baseGrad.addColorStop(0.8, '#09090b');
+      baseGrad.addColorStop(1, '#000000');
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+
+      // Gold marble veins (matching the user's reference photo)
+      const pattern = veinPatterns[Math.abs(patternIdx) % veinPatterns.length];
+      pattern.forEach(v => {
+        ctx.beginPath();
+        ctx.moveTo(v.x1 * radius, v.y1 * radius);
+        ctx.quadraticCurveTo(v.cx * radius, v.cy * radius, v.x2 * radius, v.y2 * radius);
+        ctx.strokeStyle = `rgba(245, 185, 66, ${v.alpha})`;
+        ctx.lineWidth = v.width;
+        ctx.stroke();
+      });
+
+      // Rim warm gold bounce light
+      const rimGrad = ctx.createRadialGradient(0, 0, radius * 0.68, 0, 0, radius);
+      rimGrad.addColorStop(0, 'rgba(0,0,0,0)');
+      rimGrad.addColorStop(1, 'rgba(217, 119, 6, 0.25)');
+      ctx.fillStyle = rimGrad;
+      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+
+      // Glossy studio specular highlight (top-left)
+      const specGrad = ctx.createRadialGradient(
+        -radius * 0.35, -radius * 0.38, 0.5,
+        -radius * 0.35, -radius * 0.38, radius * 0.48
+      );
+      specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+      specGrad.addColorStop(0.4, 'rgba(255, 255, 255, 0.22)');
+      specGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = specGrad;
+      ctx.beginPath();
+      ctx.arc(-radius * 0.35, -radius * 0.38, radius * 0.48, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle active ring glow when in center slot
+      if (isCenter) {
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius - 0.8, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // ---- Bead themes: black-gold marble (default), wood, pearl ----
+    function bead3dBase(radius) {
+      ctx.beginPath();
+      ctx.ellipse(3, radius * 0.88, radius * 0.92, radius * 0.32, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.clip();
+    }
+
+    function beadSpecular(radius, strength) {
+      const sg = ctx.createRadialGradient(-radius * 0.35, -radius * 0.38, 0.5, -radius * 0.35, -radius * 0.38, radius * 0.48);
+      sg.addColorStop(0, `rgba(255,255,255,${strength})`);
+      sg.addColorStop(0.4, `rgba(255,255,255,${strength * 0.26})`);
+      sg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(-radius * 0.35, -radius * 0.38, radius * 0.48, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function beadActiveRing(radius) {
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.6)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, 0, radius - 0.8, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    function drawWoodBead(x, y, radius, patternIdx, isCenter) {
+      ctx.save();
+      ctx.translate(x, y);
+      bead3dBase(radius);
+
+      const g = ctx.createRadialGradient(-radius * 0.32, -radius * 0.35, radius * 0.08, 0, 0, radius);
+      g.addColorStop(0, '#e6b87a');
+      g.addColorStop(0.4, '#b97a3a');
+      g.addColorStop(0.8, '#7a4519');
+      g.addColorStop(1, '#3e200a');
+      ctx.fillStyle = g;
+      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+
+      // wood grain
+      const pattern = veinPatterns[Math.abs(patternIdx) % veinPatterns.length];
+      pattern.forEach(v => {
+        ctx.beginPath();
+        ctx.moveTo(v.x1 * radius, v.y1 * radius);
+        ctx.quadraticCurveTo(v.cx * radius, v.cy * radius, v.x2 * radius, v.y2 * radius);
+        ctx.strokeStyle = `rgba(62, 32, 10, ${v.alpha * 0.7})`;
+        ctx.lineWidth = v.width * 0.8;
+        ctx.stroke();
+      });
+
+      const rim = ctx.createRadialGradient(0, 0, radius * 0.6, 0, 0, radius);
+      rim.addColorStop(0, 'rgba(0,0,0,0)');
+      rim.addColorStop(1, 'rgba(30, 12, 2, 0.4)');
+      ctx.fillStyle = rim;
+      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+
+      beadSpecular(radius, 0.5);
+      if (isCenter) beadActiveRing(radius);
+      ctx.restore();
+    }
+
+    function drawPearlBead(x, y, radius, patternIdx, isCenter) {
+      ctx.save();
+      ctx.translate(x, y);
+      bead3dBase(radius);
+
+      const g = ctx.createRadialGradient(-radius * 0.32, -radius * 0.35, radius * 0.08, 0, 0, radius);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.45, '#f6f1ea');
+      g.addColorStop(0.85, '#d6cec1');
+      g.addColorStop(1, '#a59c8e');
+      ctx.fillStyle = g;
+      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+
+      // soft rainbow sheen
+      const sheen = ctx.createLinearGradient(-radius, -radius, radius, radius);
+      sheen.addColorStop(0, 'rgba(255, 190, 215, 0.30)');
+      sheen.addColorStop(0.5, 'rgba(255, 255, 255, 0)');
+      sheen.addColorStop(1, 'rgba(170, 215, 255, 0.34)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+
+      const rim = ctx.createRadialGradient(0, 0, radius * 0.65, 0, 0, radius);
+      rim.addColorStop(0, 'rgba(0,0,0,0)');
+      rim.addColorStop(1, 'rgba(110, 98, 82, 0.38)');
+      ctx.fillStyle = rim;
+      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+
+      beadSpecular(radius, 0.95);
+      if (isCenter) beadActiveRing(radius);
+      ctx.restore();
+    }
+
+    function drawThemedBead(x, y, radius, idx, isCenter) {
+      if (state.beadTheme === 'wood') drawWoodBead(x, y, radius, idx, isCenter);
+      else if (state.beadTheme === 'pearl') drawPearlBead(x, y, radius, idx, isCenter);
+      else drawBlackGoldMarbleBead(x, y, radius, idx, isCenter);
+    }
+
+    function cordColor() {
+      const t = state.beadTheme;
+      if (t === 'wood') return state.dark ? '#8a5a2b' : '#5b3a1a';
+      if (t === 'pearl') return state.dark ? '#d4a940' : '#a07a2a';
+      return state.dark ? '#4b5563' : '#1f2937';
+    }
+
+    function traceRingPath() {
+      ctx.beginPath();
+      ring.pts.forEach((p, k) => {
+        const x = ring.cx + Math.cos(p.th) * ring.A, y = ring.cy + Math.sin(p.th) * ring.B;
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+    }
+
+    // Swinging gold tassel hanging from the Imam bead
+    function drawTassel(radius, sc) {
+      ctx.save();
+      ctx.translate(0, radius * 0.55);
+      ctx.rotate(tasselAng);
+
+      const len = 50 * sc;
+      const flare = 1 + Math.min(0.9, Math.abs(tasselVel) * 18);
+
+      // threads
+      for (let k = -6; k <= 6; k++) {
+        ctx.beginPath();
+        ctx.moveTo(k * 0.8 * sc, 8 * sc);
+        ctx.quadraticCurveTo(k * 2.0 * sc * flare, len * 0.55, k * 2.7 * sc * flare - tasselVel * 40 * sc, len);
+        ctx.strokeStyle = k % 2 === 0 ? 'rgba(217,119,6,0.95)' : 'rgba(252,211,77,0.95)';
+        ctx.lineWidth = 1.5 * sc;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+
+      // gold cap
+      const capGrad = ctx.createLinearGradient(-6 * sc, 0, 6 * sc, 0);
+      capGrad.addColorStop(0, '#92400e');
+      capGrad.addColorStop(0.45, '#fde68a');
+      capGrad.addColorStop(1, '#78350f');
+      ctx.fillStyle = capGrad;
+      ctx.beginPath();
+      ctx.roundRect(-5.5 * sc, 0, 11 * sc, 11 * sc, 3 * sc);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(120,53,15,0.8)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-5.5 * sc, 5.5 * sc);
+      ctx.lineTo(5.5 * sc, 5.5 * sc);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function renderTasbih() {
+      requestAnimationFrame(renderTasbih);
+      if (!ring) return;
+
+      const N = N_BEADS;
+      const L = ring.L;
+      const spacing = L / N;
+
+      // ---- Spring physics (slight overshoot = beads "settle" like real ones) ----
+      if (reduceMotion) {
+        beadOffset = targetBeadOffset;
+        beadVel = 0;
+      } else {
+        beadVel += (targetBeadOffset - beadOffset) * 0.43;
+        beadVel *= 0.46;
+        beadVel = Math.max(-1.4, Math.min(1.4, beadVel));
+        beadOffset += beadVel;
+        if (Math.abs(targetBeadOffset - beadOffset) < 0.0004 && Math.abs(beadVel) < 0.0004) {
+          beadOffset = targetBeadOffset;
+          beadVel = 0;
+        }
+      }
+
+      // ---- Tassel pendulum driven by the Imam bead's horizontal motion ----
+      const imamPos = (((beadOffset) % N) + N) % N;
+      const imamP = ringAt((imamPos * spacing) % L);
+      if (!reduceMotion) {
+        if (prevImamX !== null) {
+          const dx = imamP.x - prevImamX;
+          if (Math.abs(dx) < 80) tasselVel += dx * 0.012;
+        }
+        tasselVel += -tasselAng * 0.08;
+        tasselVel *= 0.9;
+        tasselAng += tasselVel;
+        tasselAng = Math.max(-0.9, Math.min(0.9, tasselAng));
+        if (Math.abs(tasselAng) < 0.002 && Math.abs(tasselVel) < 0.002) { tasselAng = 0; tasselVel = 0; }
+      }
+      prevImamX = imamP.x;
+
+      pulseFx *= 0.86;
+      if (pulseFx < 0.01) pulseFx = 0;
+      if (burstFx < 1) burstFx = Math.min(1, burstFx + 0.025);
+      if (goalGlow > 0) goalGlow = Math.max(0, goalGlow - 0.009);
+      for (let k = sparks.length - 1; k >= 0; k--) {
+        const p = sparks[k];
+        p.x += p.vx; p.y += p.vy;
+        p.vy += 0.06; p.vx *= 0.985;
+        p.life -= p.decay;
+        if (p.life <= 0) sparks.splice(k, 1);
+      }
+      for (let k = ripples.length - 1; k >= 0; k--) {
+        ripples[k].t += 0.06;
+        if (ripples[k].t >= 1) ripples.splice(k, 1);
+      }
+
+      // ---- Skip drawing when nothing changed (saves battery) ----
+      const moving = beadOffset !== targetBeadOffset || tasselAng !== 0 || tasselVel !== 0 || pulseFx > 0 || burstFx < 1 || sparks.length > 0 || ripples.length > 0 || goalGlow > 0;
+      const sig = state.beadTheme + '|' + state.count + '|' + state.dark + '|' + state.stepIndex + '|' + state.activeTabIndex + '|' + stageW + 'x' + stageH;
+      if (!moving && sig === lastSig) return;
+      lastSig = sig;
+
+      // ---- Draw ----
+      const W = stageW, H = stageH;
+      const { cx, cy, A, B } = ring;
+      const ringScale = Math.max(0.8, Math.min(1.4, spacing / 19));
+      ctx.clearRect(0, 0, W, H);
+
+      // Warm glow under the front (active) bead
+      const gy = cy + B + 4;
+      const glow = ctx.createRadialGradient(cx, gy, 2, cx, gy, 70);
+      glow.addColorStop(0, `rgba(251,191,36,${0.16 + 0.4 * pulseFx})`);
+      glow.addColorStop(1, 'rgba(251,191,36,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(cx - 80, gy - 70, 160, 140);
+
+      // Touch ripples
+      ripples.forEach(r => {
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 8 + r.t * 38, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(251,191,36,${(1 - r.t) * 0.7})`;
+        ctx.lineWidth = 0.5 + 2 * (1 - r.t);
+        ctx.stroke();
+      });
+
+      // Goal ripple
+      if (burstFx < 1) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 24 + burstFx * Math.min(W * 0.46, 175), 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(251,191,36,${(1 - burstFx) * 0.85})`;
+        ctx.lineWidth = 1 + (1 - burstFx) * 3;
+        ctx.stroke();
+      }
+
+      // Golden glow around the whole loop when a target is completed
+      if (goalGlow > 0) {
+        const pulse = reduceMotion ? 1 : 0.8 + 0.2 * Math.sin(performance.now() / 110);
+        const a = goalGlow * pulse;
+        ctx.save();
+        const halo = ctx.createRadialGradient(cx, cy, 10, cx, cy, A * 1.3);
+        halo.addColorStop(0, `rgba(251,191,36,${0.10 * a})`);
+        halo.addColorStop(0.7, `rgba(251,191,36,${0.22 * a})`);
+        halo.addColorStop(1, 'rgba(251,191,36,0)');
+        ctx.fillStyle = halo;
+        ctx.fillRect(0, 0, W, H);
+        traceRingPath();
+        ctx.shadowColor = `rgba(251,191,36,${0.95 * a})`;
+        ctx.shadowBlur = 26 * ringScale;
+        ctx.strokeStyle = `rgba(253,224,71,${0.6 * a})`;
+        ctx.lineWidth = 14 * ringScale;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Cord (closed loop)
+      ctx.beginPath();
+      ring.pts.forEach((p, k) => {
+        const x = cx + Math.cos(p.th) * A, y = cy + Math.sin(p.th) * B;
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.strokeStyle = cordColor();
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+      ctx.setLineDash([4, 6]);
+      ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Count in the middle of the loop
+      const all = getAllPresets();
+      const preset = all[state.activeTabIndex] || all[0];
+      const step = preset.steps[state.stepIndex] || preset.steps[0];
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = state.dark ? '#10b981' : '#065f46';
+      ctx.globalAlpha = 0.92;
+      ctx.font = `800 ${Math.round(34 * ringScale)}px "Hind Siliguri", "Kalpurush", system-ui, sans-serif`;
+      ctx.fillText(toBn(state.count), cx, cy - 2);
+      ctx.globalAlpha = 0.7;
+      ctx.fillStyle = state.dark ? '#9ca3af' : '#4b5563';
+      ctx.font = `600 ${Math.round(12 * ringScale)}px "Hind Siliguri", "Kalpurush", system-ui, sans-serif`;
+      ctx.fillText('/ ' + toBn(step.target), cx, cy + 24 * ringScale);
+      ctx.restore();
+
+      // Beads, sorted back-to-front for correct 3D overlap
+      const baseR = spacing * 0.5;
+      const items = [];
+      for (let i = 0; i < N; i++) {
+        const pos = (((beadOffset - i) % N) + N) % N;   // 0 = front-centre
+        const p = ringAt((pos * spacing) % L);
+        items.push({ i, pos, x: p.x, y: p.y, d: p.d, ang: p.ang });
+      }
+      items.sort((a, b) => a.d - b.d);
+
+      items.forEach(it => {
+        const sc = 0.7 + 0.42 * (it.d + 1) / 2;
+        const fromFront = Math.min(it.pos, N - it.pos);
+        const prox = Math.max(0, 1 - fromFront);
+        const radius = baseR * sc * (1 + 0.22 * pulseFx * prox);
+        const isCenter = fromFront < 0.5;
+        const mod = it.i % 33;
+
+        ctx.save();
+        ctx.globalAlpha = 0.6 + 0.4 * Math.min(1, (it.d + 1) / 1.1);
+
+        if (mod === 0) {
+          ctx.translate(it.x, it.y);
+          drawTassel(radius, sc * ringScale);
+          ctx.rotate(it.ang);
+          drawImamTasselBead(0, 0, radius * 0.85);
+        } else if (mod === 11 || mod === 22) {
+          ctx.translate(it.x, it.y);
+          ctx.rotate(it.ang + Math.PI / 2);
+          drawOrnateGoldDivider(0, 0, radius);
+        } else {
+          drawThemedBead(it.x, it.y, radius, it.i, isCenter);
+        }
+        ctx.restore();
+      });
+
+      // Sparks on top
+      sparks.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1 + 2.2 * p.life, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253,224,71,${Math.max(0, p.life)})`;
+        ctx.fill();
+      });
+    }
+    requestAnimationFrame(renderTasbih);
+
+    // ==========================================
+    // SWIPE / DRAG PHYSICS ON TASBIH BEADS
+    // ==========================================
+    let isDraggingBeads = false;
+    let dragStartX = 0;
+    let dragStartOffset = 0;
+    let lastStepTriggered = 0;
+    let dragStartY = 0;
+    let dragStartTime = 0;
+
+    stage.addEventListener('pointerdown', (e) => {
+      isDraggingBeads = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragStartTime = performance.now();
+      const sr = stage.getBoundingClientRect();
+      ripples.push({ x: e.clientX - sr.left, y: e.clientY - sr.top, t: 0 });
+      pulseFx = Math.max(pulseFx, 0.45);
+      dragStartOffset = targetBeadOffset;
+      lastStepTriggered = Math.round(targetBeadOffset);
+      stage.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!isDraggingBeads) return;
+      const dx = e.clientX - dragStartX;
+      // Dragging left or right advances the beads naturally
+      const deltaBeads = -dx / BEAD_SPACING;
+      targetBeadOffset = dragStartOffset + deltaBeads;
+
+      const currentRounded = Math.round(targetBeadOffset);
+      if (currentRounded > lastStepTriggered) {
+        const steps = currentRounded - lastStepTriggered;
+        for (let s = 0; s < steps; s++) incrementCounter(false);
+        lastStepTriggered = currentRounded;
+      } else if (currentRounded < lastStepTriggered) {
+        // Allow pulling beads in opposite direction to also count forward if swiped briskly,
+        // or snap cleanly
+        const steps = lastStepTriggered - currentRounded;
+        for (let s = 0; s < steps; s++) incrementCounter(false);
+        lastStepTriggered = currentRounded;
+      }
+    });
+
+    function endBeadDrag(e) {
+      if (!isDraggingBeads) return;
+      isDraggingBeads = false;
+      // A quick tap on the beads counts one too
+      const isTap = e && e.type === 'pointerup' &&
+        Math.abs(e.clientX - dragStartX) < 6 && Math.abs(e.clientY - dragStartY) < 6 &&
+        (performance.now() - dragStartTime) < 400;
+      if (isTap) {
+        incrementCounter(true);
+        return;
+      }
+      // Snap neatly to nearest bead
+      targetBeadOffset = Math.round(targetBeadOffset);
+    }
+
+    stage.addEventListener('pointerup', endBeadDrag);
+    stage.addEventListener('pointercancel', endBeadDrag);
+
+    // ==========================================
+    // CORE COUNTING & UI LOGIC
+    // ==========================================
+    function incrementCounter(advanceBead = true) {
+      const all = getAllPresets();
+      const preset = all[state.activeTabIndex] || all[0];
+      const step = preset.steps[state.stepIndex] || preset.steps[0];
+
+      state.count += 1;
+      state.dailyTotal += 1;
+
+      if (advanceBead) {
+        targetBeadOffset += 1;
+      }
+      pulseFx = 1;
+      emitSparks(5);
+      state.hintSeen = true;
+
+      let reachedGoal = false;
+      if (state.count >= step.target) {
+        reachedGoal = true;
+        burstFx = 0;
+        emitSparks(30, true);
+        goalGlow = 1;
+        flashStage();
+        playBeadSound(true);
+        triggerVibration(true);
+
+        if (preset.steps.length > 1 && state.stepIndex < preset.steps.length - 1) {
+          showToast(`মাশাআল্লাহ! ${step.title} পূর্ণ হয়েছে`);
           setTimeout(() => {
-            state.activeStepIndex += 1;
+            state.stepIndex += 1;
+            state.count = 0;
             saveState();
-            renderUI();
-          }, 550);
+            updateUI();
+          }, 420);
+        } else {
+          showToast('আলহামদুলিল্লাহ! লক্ষ্য পূর্ণ হয়েছে');
         }
       } else {
-        playClickSound(false);
-        triggerVibrate(22);
+        playBeadSound(false);
+        triggerVibration(false);
       }
 
       saveState();
-      renderUI();
+      updateUI();
     }
 
-    // Zero-latency Button Interaction
-    const tasbihBtn = document.getElementById('tasbihBtn');
-    tasbihBtn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      tasbihBtn.classList.add('pressed');
-      handleTap();
-    });
-    window.addEventListener('pointerup', () => tasbihBtn.classList.remove('pressed'));
+    function updateUI() {
+      const all = getAllPresets();
+      if (state.activeTabIndex >= all.length) state.activeTabIndex = 0;
+      const preset = all[state.activeTabIndex];
+      if (state.stepIndex >= preset.steps.length) state.stepIndex = 0;
+      const step = preset.steps[state.stepIndex];
 
-    // Controls
-    document.getElementById('minusBtn').onclick = () => {
-      const presets = getAllPresets();
-      const activePreset = presets[state.activePresetIndex];
-      const key = getStepKey(activePreset.id, state.activeStepIndex);
-      if ((state.counts[key] || 0) > 0) {
-        state.counts[key] -= 1;
-        if (state.dailyStats.total > 0) state.dailyStats.total -= 1;
-        saveState();
-        renderUI();
+      // Update Theme & Toggles
+      document.body.classList.toggle('dark', state.dark);
+      document.getElementById('themeBtn').textContent = state.dark ? '☀️' : '🌙';
+      document.getElementById('soundBtn').classList.toggle('active', state.soundOn);
+      document.getElementById('vibBtn').classList.toggle('active', state.vibOn);
+
+      // Update Zoom
+      document.documentElement.style.fontSize = (state.zoom * 16) + 'px';
+
+      // Update Stats
+      document.getElementById('dailyTotalEl').textContent = toBn(state.dailyTotal);
+
+      if (preset.id === 'fatemi') {
+        let completedBefore = 0;
+        for (let i = 0; i < state.stepIndex; i++) completedBefore += preset.steps[i].target;
+        const totalFatemi = Math.min(100, completedBefore + state.count);
+        document.getElementById('presetProgressCard').innerHTML = `তাসবিহ ফাতেমী: <span>${toBn(totalFatemi)}/১০০</span>`;
+      } else {
+        document.getElementById('presetProgressCard').innerHTML = `বর্তমান ধাপ: <span>${toBn(state.stepIndex + 1)}/${toBn(preset.steps.length)}</span>`;
       }
-    };
 
-    document.getElementById('resetBtn').onclick = () => {
-      const presets = getAllPresets();
-      const activePreset = presets[state.activePresetIndex];
-      activePreset.steps.forEach((_, idx) => {
-        state.counts[getStepKey(activePreset.id, idx)] = 0;
+      // Update Dua Texts
+      document.getElementById('stepBadge').textContent = `${step.title} • লক্ষ্য: ${toBn(step.target)} বার`;
+      const arabicEl = document.getElementById('arabicText');
+      if (step.arabic) {
+        arabicEl.style.display = 'block';
+        arabicEl.textContent = step.arabic;
+      } else {
+        arabicEl.style.display = 'none';
+      }
+      document.getElementById('translitText').textContent = step.translit;
+      document.getElementById('meaningText').textContent = step.meaning || '';
+
+      // Update Readout
+      document.getElementById('currentCountEl').textContent = toBn(state.count);
+      document.getElementById('targetCountEl').textContent = `লক্ষ্য: ${toBn(step.target)}`;
+
+      // Progress bar
+      const pct = Math.min(100, (state.count / step.target) * 100);
+      const fillEl = document.getElementById('progressFill');
+      fillEl.style.width = pct + '%';
+      fillEl.classList.toggle('full', state.count >= step.target);
+
+      // Dua card: long text sizing + soft transition when the dua changes
+      arabicEl.classList.toggle('long', (step.arabic || '').length > 70);
+      const duaKey = state.activeTabIndex + '-' + state.stepIndex;
+      if (duaKey !== lastDuaKey) {
+        const card = document.getElementById('duaCard');
+        if (lastDuaKey !== null && !reduceMotion && card.animate) {
+          card.animate(
+            [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 260, easing: 'ease-out' }
+          );
+        }
+        card.scrollTop = 0;
+        lastDuaKey = duaKey;
+      }
+
+      document.getElementById('stageHint').classList.toggle('gone', !!state.hintSeen);
+      document.querySelectorAll('.theme-dot').forEach(b => b.classList.toggle('active', b.dataset.theme === state.beadTheme));
+      document.getElementById('wakeBtn').classList.toggle('on', !!state.keepAwake);
+      const tc = document.getElementById('themeColorMeta');
+      if (tc) tc.setAttribute('content', state.dark ? '#07100c' : '#eef3ef');
+
+      // Render Tabs
+      renderTabs();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('tabsScroll');
+      const all = getAllPresets();
+      const tabsSig = state.activeTabIndex + '|' + all.map(p => p.id).join(',');
+      if (tabsSig === lastTabsSig) return;
+      lastTabsSig = tabsSig;
+      const prevScroll = container.scrollLeft;
+      container.innerHTML = '';
+
+      all.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (idx === state.activeTabIndex ? ' active' : '');
+        btn.textContent = p.tabName;
+        btn.onclick = () => {
+          selectTab(idx);
+        };
+        container.appendChild(btn);
       });
-      state.activeStepIndex = 0;
-      saveState();
-      renderUI();
-      showToast('রিসেট করা হয়েছে');
-    };
 
-    document.getElementById('fontBtn').onclick = () => {
-      state.fontScale = state.fontScale >= 1.3 ? 0.9 : Number((state.fontScale + 0.1).toFixed(1));
-      saveState();
-      renderUI();
-    };
+      // Add Custom Button Tab
+      const addBtn = document.createElement('button');
+      addBtn.className = 'tab-btn';
+      addBtn.textContent = '+ কাস্টম জিকির';
+      addBtn.onclick = () => {
+        document.getElementById('customModal').classList.add('open');
+      };
+      container.appendChild(addBtn);
 
-    document.getElementById('themeBtn').onclick = () => {
+      // Keep scroll position, then glide the active tab to the middle
+      container.scrollTo({ left: prevScroll, behavior: 'instant' });
+      const act = container.children[state.activeTabIndex];
+      if (act) {
+        container.scrollTo({
+          left: act.offsetLeft - (container.clientWidth - act.offsetWidth) / 2,
+          behavior: reduceMotion ? 'instant' : 'smooth'
+        });
+      }
+    }
+
+    // Event Listeners
+    document.getElementById('tapBtn').addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      incrementCounter(true);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      targetBeadOffset = Math.round(targetBeadOffset / N_BEADS) * N_BEADS;
+      state.count = 0;
+      state.stepIndex = 0;
+      saveState();
+      updateUI();
+      showToast('গণনা রিসেট করা হয়েছে');
+    });
+
+    document.getElementById('zoomInBtn').addEventListener('click', () => {
+      state.zoom = Math.min(1.25, +(state.zoom + 0.05).toFixed(2));
+      saveState();
+      updateUI();
+    });
+
+    document.getElementById('zoomOutBtn').addEventListener('click', () => {
+      state.zoom = Math.max(0.8, +(state.zoom - 0.05).toFixed(2));
+      saveState();
+      updateUI();
+    });
+
+    document.getElementById('soundBtn').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      updateUI();
+      showToast(state.soundOn ? 'সাউন্ড চালু করা হয়েছে' : 'সাউন্ড বন্ধ করা হয়েছে');
+    });
+
+    document.getElementById('vibBtn').addEventListener('click', () => {
+      state.vibOn = !state.vibOn;
+      saveState();
+      updateUI();
+      showToast(state.vibOn ? 'ভাইব্রেশন চালু করা হয়েছে' : 'ভাইব্রেশন বন্ধ করা হয়েছে');
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
       state.dark = !state.dark;
       saveState();
-      renderUI();
-    };
+      updateUI();
+    });
 
-    document.getElementById('soundBtn').onclick = () => {
-      state.sound = !state.sound;
-      saveState();
-      renderUI();
-    };
-
-    document.getElementById('vibBtn').onclick = () => {
-      state.vibration = !state.vibration;
-      saveState();
-      renderUI();
-    };
-
-    // Tab Scroll Arrows & Mouse Wheel
-    document.getElementById('prevTabBtn').onclick = () => {
-      tabsContainer.scrollBy({ left: -140, behavior: 'smooth' });
-    };
-    document.getElementById('nextTabBtn').onclick = () => {
-      tabsContainer.scrollBy({ left: 140, behavior: 'smooth' });
-    };
-    tabsContainer.addEventListener('wheel', (e) => {
+    // Tab Scroll Arrows & Wheel
+    const tabsScroll = document.getElementById('tabsScroll');
+    document.getElementById('tabLeftBtn').addEventListener('click', () => {
+      tabsScroll.scrollBy({ left: -140, behavior: 'smooth' });
+    });
+    document.getElementById('tabRightBtn').addEventListener('click', () => {
+      tabsScroll.scrollBy({ left: 140, behavior: 'smooth' });
+    });
+    tabsScroll.addEventListener('wheel', (e) => {
       if (e.deltaY !== 0) {
         e.preventDefault();
-        tabsContainer.scrollLeft += e.deltaY;
+        tabsScroll.scrollLeft += e.deltaY;
       }
     }, { passive: false });
 
-    // Swipe Gesture on Tap Zone to Switch Presets
-    let touchStartX = 0;
-    const tapZone = document.getElementById('tapZone');
-    tapZone.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    tapZone.addEventListener('touchend', e => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      const presets = getAllPresets();
-      if (Math.abs(diff) > 55) {
-        if (diff < 0 && state.activePresetIndex < presets.length - 1) {
-          state.activePresetIndex += 1;
-          state.activeStepIndex = 0;
-          saveState();
-          renderUI();
-        } else if (diff > 0 && state.activePresetIndex > 0) {
-          state.activePresetIndex -= 1;
-          state.activeStepIndex = 0;
-          saveState();
-          renderUI();
-        }
-      }
-    }, { passive: true });
-
-    // Keyboard Shortcuts for PC
+    // Keyboard Support for PC
     window.addEventListener('keydown', (e) => {
       if (document.querySelector('.modal-backdrop.open')) return;
-      const presets = getAllPresets();
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
-        tasbihBtn.classList.add('pressed');
-        handleTap();
-        setTimeout(() => tasbihBtn.classList.remove('pressed'), 90);
+        incrementCounter(true);
       } else if (e.code === 'ArrowRight') {
-        state.activePresetIndex = (state.activePresetIndex + 1) % presets.length;
-        state.activeStepIndex = 0;
-        saveState();
-        renderUI();
+        const all = getAllPresets();
+        selectTab((state.activeTabIndex + 1) % all.length);
       } else if (e.code === 'ArrowLeft') {
-        state.activePresetIndex = (state.activePresetIndex - 1 + presets.length) % presets.length;
-        state.activeStepIndex = 0;
-        saveState();
-        renderUI();
-      } else if (e.code === 'Backspace') {
-        document.getElementById('minusBtn').click();
+        const all = getAllPresets();
+        selectTab((state.activeTabIndex - 1 + all.length) % all.length);
       }
     });
 
-    // Custom Dhikr Modal Logic
-    document.getElementById('closeCustomBtn').onclick = () => {
+    // Custom Dhikr Modal Actions
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
       document.getElementById('customModal').classList.remove('open');
-    };
-    document.getElementById('saveCustomBtn').onclick = () => {
-      const name = document.getElementById('customName').value.trim();
-      const arabic = document.getElementById('customArabic').value.trim();
-      const meaning = document.getElementById('customMeaning').value.trim();
-      const target = parseInt(document.getElementById('customTarget').value, 10) || 100;
-      if (!name) return showToast('জিকিরের নাম লিখুন');
+    });
+
+    document.getElementById('saveCustomBtn').addEventListener('click', () => {
+      const name = document.getElementById('customNameInput').value.trim();
+      const arabic = document.getElementById('customArabicInput').value.trim();
+      const meaning = document.getElementById('customMeaningInput').value.trim();
+      const target = parseInt(document.getElementById('customTargetInput').value, 10) || 100;
+
+      if (!name) {
+        showToast('অনুগ্রহ করে জিকিরের নাম লিখুন');
+        return;
+      }
 
       state.customPresets.push({
         id: 'custom_' + Date.now(),
-        title: `${name} (${toBanglaDigits(target)})`,
-        steps: [{ name, arabic, translit: name, meaning, target }]
+        tabName: name,
+        steps: [
+          {
+            title: `${name} • লক্ষ্য: ${toBn(target)} বার`,
+            arabic: arabic,
+            translit: `উচ্চারণ: ${name}`,
+            meaning: meaning ? `অর্থ: ${meaning}` : '',
+            target: target
+          }
+        ]
       });
-      state.activePresetIndex = getAllPresets().length - 1;
-      state.activeStepIndex = 0;
-      saveState();
-      renderUI();
 
-      document.getElementById('customName').value = '';
-      document.getElementById('customArabic').value = '';
-      document.getElementById('customMeaning').value = '';
+      selectTab(getAllPresets().length - 1);
+
+      document.getElementById('customNameInput').value = '';
+      document.getElementById('customArabicInput').value = '';
+      document.getElementById('customMeaningInput').value = '';
       document.getElementById('customModal').classList.remove('open');
-      showToast('নতুন জিকির যুক্ত হয়েছে');
-    };
+      showToast('নতুন জিকির সংরক্ষিত হয়েছে');
+    });
 
-    // PWA Install Prompt Handling
+    // ==========================================
+    // PWA: install + offline + update notice
+    // ==========================================
+    const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    const installBtn = document.getElementById('installBtn');
     let deferredPrompt = null;
+    if (isStandalone) installBtn.style.display = 'none';
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
     });
-
-    document.getElementById('installBtn').onclick = async () => {
+    window.addEventListener('appinstalled', () => {
+      installBtn.style.display = 'none';
+      deferredPrompt = null;
+      showToast('অ্যাপ ইনস্টল হয়েছে');
+    });
+    installBtn.addEventListener('click', async () => {
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
+        try { await deferredPrompt.userChoice; } catch (e) {}
         deferredPrompt = null;
       } else {
         document.getElementById('installModal').classList.add('open');
       }
-    };
-
-    document.getElementById('closeInstallBtn').onclick = () => {
+    });
+    document.getElementById('closeInstallBtn').addEventListener('click', () => {
       document.getElementById('installModal').classList.remove('open');
-    };
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(m => {
+      m.addEventListener('pointerdown', (e) => { if (e.target === m) m.classList.remove('open'); });
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    });
 
-    // Initial Render
-    renderUI();
+    // Update notice: shown when a new version of the app is waiting
+    let waitingWorker = null, updateAccepted = false;
+    function showUpdateBar(worker) {
+      waitingWorker = worker;
+      document.getElementById('updateBar').classList.add('show');
+    }
+    document.getElementById('updateNowBtn').addEventListener('click', () => {
+      updateAccepted = true;
+      if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      else location.reload();
+    });
+    document.getElementById('updateLaterBtn').addEventListener('click', () => {
+      document.getElementById('updateBar').classList.remove('show');
+    });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (updateAccepted) location.reload();
+      });
+      window.addEventListener('load', async () => {
+        try {
+          const reg = await navigator.serviceWorker.register('sw.js');
+          if (reg.waiting && navigator.serviceWorker.controller) showUpdateBar(reg.waiting);
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdateBar(nw);
+            });
+          });
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') reg.update().catch(() => {});
+          });
+        } catch (e) {}
+      });
+    }
+
+    // Bead theme picker (taps here must not count or drag the beads)
+    document.getElementById('themePicker').addEventListener('pointerdown', (e) => e.stopPropagation());
+    document.querySelectorAll('.theme-dot').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.beadTheme = btn.dataset.theme;
+        lastSig = '';
+        saveState();
+        updateUI();
+      });
+    });
+
+    // Share the app
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const url = location.protocol.startsWith('http')
+        ? location.origin + location.pathname
+        : 'https://saklainmostakbd.github.io/digital-tasbih/';
+      const text = 'ডিজিটাল তাসবিহ প্রো — ফোনে সহজে তাসবিহ গণনা করুন। বিনামূল্যে ব্যবহার করে দেখুন:';
+      if (navigator.share) {
+        try { await navigator.share({ title: 'ডিজিটাল তাসবিহ প্রো', text, url }); } catch (e) {}
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text + ' ' + url);
+        showToast('লিংক কপি হয়েছে, এখন শেয়ার করুন');
+      } catch (e) {
+        window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank');
+      }
+    });
+
+    // Keep each dua's own progress when switching tabs
+    function alignBeads(snap) {
+      const N = N_BEADS, c = state.count % N;
+      const t = Math.round((targetBeadOffset - c) / N) * N + c;
+      targetBeadOffset = t;
+      if (snap) beadOffset = t;
+    }
+
+    function selectTab(idx) {
+      const all = getAllPresets();
+      const cur = all[state.activeTabIndex];
+      if (!state.progress) state.progress = {};
+      if (cur) state.progress[cur.id] = { stepIndex: state.stepIndex, count: state.count };
+      state.activeTabIndex = idx;
+      const next = all[idx];
+      const saved = next && state.progress[next.id];
+      state.stepIndex = saved ? saved.stepIndex : 0;
+      state.count = saved ? saved.count : 0;
+      alignBeads(false);
+      saveState();
+      updateUI();
+    }
+
+    // Swipe the dua card left/right to change dua
+    (function () {
+      const card = document.getElementById('duaCard');
+      let sx = 0, sy = 0, t0 = 0, tracking = false;
+      card.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; t0 = performance.now(); tracking = true; });
+      card.addEventListener('pointercancel', () => { tracking = false; });
+      card.addEventListener('pointerup', (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && performance.now() - t0 < 700) {
+          const all = getAllPresets();
+          selectTab((state.activeTabIndex + (dx < 0 ? 1 : -1) + all.length) % all.length);
+        }
+      });
+    })();
+
+    // Keep the screen on while counting
+    let wakeLock = null;
+    async function requestWake() {
+      if (!state.keepAwake || !('wakeLock' in navigator) || wakeLock) return;
+      try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } catch (e) { wakeLock = null; }
+    }
+    function releaseWake() {
+      if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') requestWake();
+    });
+    window.addEventListener('pointerdown', requestWake, { passive: true });
+    if (!('wakeLock' in navigator)) document.getElementById('wakeBtn').style.display = 'none';
+    document.getElementById('wakeBtn').addEventListener('click', () => {
+      state.keepAwake = !state.keepAwake;
+      if (state.keepAwake) requestWake(); else releaseWake();
+      saveState();
+      updateUI();
+      showToast(state.keepAwake ? 'স্ক্রিন জাগিয়ে রাখা হবে' : 'স্ক্রিন আগের মতো চলবে');
+    });
+
+    // Close sheet by tapping outside or pressing Esc
+    document.getElementById('customModal').addEventListener('pointerdown', (e) => {
+      if (e.target.id === 'customModal') e.currentTarget.classList.remove('open');
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('customModal').classList.remove('open');
+    });
+
+    // Redraw once web fonts arrive (canvas numbers use them)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lastSig = ''; });
+
+    // Initialize App
+    alignBeads(true);
+    updateUI();
   </script>
 </body>
 </html>
