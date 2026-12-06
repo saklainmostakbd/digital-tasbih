@@ -1,6 +1,6 @@
 // ⚠️ index.html আপডেট করলে এই VERSION সংখ্যাটা বাড়িয়ে দিন (যেমন v4 -> v5)।
 // তখনই ব্যবহারকারীর স্ক্রিনে "নতুন আপডেট এসেছে" বার্তা দেখাবে।
-const VERSION = 'v6';
+const VERSION = 'v11';
 const CACHE = 'tasbih-pro-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 

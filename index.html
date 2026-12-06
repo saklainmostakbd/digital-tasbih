@@ -12,6 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>ডিজিটাল তাসবিহ প্রো | Digital Tasbih Pro - 3D Offline Dhikr App</title>
   <meta name="title" content="ডিজিটাল তাসবিহ প্রো | Digital Tasbih Pro - 3D Offline Dhikr App" />
+  <meta name="author" content="Saklain Mostak" />
   <meta name="description" content="আসল তাসবিহর অনুভূতিতে ৩ডি অ্যানিমেটেড ডিজিটাল তাসবিহ। তাসবিহ ফাতেমী, আয়াতুল কুরসি, তিন কুল ও সায়্যিদুল ইস্তিগফারসহ সম্পূর্ণ অফলাইন ও অ্যাপ হিসেবে ইনস্টলযোগ্য।" />
   <link rel="canonical" href="https://saklainmostakbd.github.io/digital-tasbih/" />
 
@@ -675,6 +676,22 @@
     .update-bar span { flex: 1; }
     .update-bar .ctrl-btn { flex: 0 0 auto; min-height: 38px; padding: 0 14px; }
 
+    /* Creator credit (one small line) */
+    .creator {
+      text-align: center;
+      padding: 2px 8px 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .creator-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 8px 2px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * {
         transition: none !important;
@@ -759,6 +776,11 @@
     
       <button class="share-btn" id="shareBtn">📤 অ্যাপটি শেয়ার করুন</button>
     </div>
+
+    <div class="creator">
+      অ্যাপটি তৈরি করেছেন <a class="creator-link" href="https://excelhacksbd.vercel.app/about/" target="_blank" rel="noopener">Saklain Mostak</a>
+    </div>
+
   </div>
 
   <!-- Custom Dhikr Modal -->
